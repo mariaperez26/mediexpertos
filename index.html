@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Kick off 90 Días - Dr. Juan Carlos Roa | Mediexpertos Agency</title>
+  <meta name="description" content="Plan estratégico de posicionamiento y autoridad médica digital para el Dr. Juan Carlos Roa.">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              DEFAULT: '#3b8eed',
+              dark: '#0d1e3d',
+              deep: '#0a1424',
+              light: '#e0f2fe'
+            },
+            accent: {
+              green: '#8bc34a',
+              'green-dark': '#7cb342',
+              burgundy: '#800020',
+              'burgundy-light': '#fee2e2'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Adaptación iPhone: Ocultar barras de scroll nativas en contenedores horizontales para look tipo App */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
+
+  <div id="progress-bar" class="fixed top-0 left-0 h-1 bg-primary z-50 transition-all duration-100" style="width: 0%;"></div>
+
+  <header class="sticky top-0 z-40 w-full border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img src="assets/logo.png" alt="Mediexpertos Agency" class="h-8 md:h-10 w-auto object-contain">
+        <div class="hidden md:block border-l border-slate-300 dark:border-slate-700 pl-3">
+          <span class="text-xs uppercase tracking-wider font-semibold text-slate-400">PITCH DE AUTORIDAD</span>
+          <h1 class="text-sm font-bold text-primary-dark dark:text-white">Dr. Juan Carlos Roa</h1>
+        </div>
+      </div>
+      
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium">
+        <a href="#hero" class="hover:text-primary transition-colors text-primary font-semibold">Inicio</a>
+        <a href="#entregables" class="hover:text-primary transition-colors">Entregables</a>
+        <a href="#cronograma" class="hover:text-primary transition-colors">Plan 90 Días</a>
+        <a href="#contenido" class="hover:text-primary transition-colors">Contenido & KPIs</a>
+        <a href="#operaciones" class="hover:text-primary transition-colors">Operación & Riesgos</a>
+        <a href="#alianzas" class="hover:text-primary transition-colors">Alianzas</a>
+        <a href="#contacto" class="hover:text-primary transition-colors">Arranque</a>
+      </nav>
+
+      <div class="flex items-center gap-2 md:gap-4">
+        <button id="theme-toggle" class="p-2.5 rounded-full bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all focus:outline-none" aria-label="Cambiar tema">
+          <i id="theme-icon" class="fa-solid fa-moon"></i>
+        </button>
+        
+        <a href="#contacto" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary hover:bg-blue-600 text-white font-semibold text-sm shadow-md shadow-blue-500/10 transition-all">
+          <span>Arrancar Proyecto</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </a>
+        
+        <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none" aria-label="Menú de navegación">
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-4 space-y-3 transition-all absolute w-full shadow-lg">
+      <a href="#hero" class="block py-2 text-sm font-semibold hover:text-primary transition-colors">Inicio</a>
+      <a href="#entregables" class="block py-2 text-sm font-semibold hover:text-primary transition-colors">Entregables</a>
+      <a href="#cronograma" class="block py-2 text-sm font-semibold hover:text-primary transition-colors">Plan 90 Días</a>
+      <a href="#contenido" class="block py-2 text-sm font-semibold hover:text-primary transition-colors">Contenido & KPIs</a>
+      <a href="#operaciones" class="block py-2 text-sm font-semibold hover:text-primary transition-colors">Operación & Riesgos</a>
+      <a href="#alianzas" class="block py-2 text-sm font-semibold hover:text-primary transition-colors">Alianzas</a>
+      <a href="#contacto" class="block py-2 text-sm font-semibold hover:text-primary transition-colors text-primary font-bold">Arranque</a>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="hero" class="relative min-h-[calc(100vh-80px)] flex items-center justify-center overflow-hidden bg-gradient-to-br from-slate-900 via-primary-dark to-slate-950 text-white py-12 lg:py-16 px-4">
+      <div class="absolute inset-0 opacity-15 pointer-events-none">
+        <div class="absolute w-[300px] md:w-[600px] h-[300px] md:h-[600px] rounded-full bg-primary/20 blur-[80px] md:blur-[120px] top-10 left-10"></div>
+        <div class="absolute w-[300px] md:w-[600px] h-[300px] md:h-[600px] rounded-full bg-accent-green/10 blur-[80px] md:blur-[120px] bottom-10 right-10"></div>
+        <canvas id="neuron-canvas" class="w-full h-full"></canvas>
+      </div>
+
+      <div class="relative max-w-5xl mx-auto text-center z-10 flex flex-col items-center">
+        <div class="inline-flex items-center gap-2 px-3 md:px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 mb-6 md:mb-8 animate-fade-in text-center">
+          <i class="fa-solid fa-stethoscope text-accent-green"></i>
+          <span class="text-[10px] md:text-xs font-semibold tracking-widest uppercase truncate">Propuesta de Autoridad Médica Integral</span>
+        </div>
+
+        <h2 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight max-w-4xl mb-4 md:mb-6 leading-tight">
+          Kick off <span class="gradient-text block sm:inline">90 días</span>
+        </h2>
+        
+        <p class="text-lg sm:text-2xl text-slate-300 font-light max-w-3xl mb-4 px-2">
+          Lo que sucede entre la <span class="text-primary font-semibold">Semana 1</span> y la <span class="text-primary font-semibold">Semana 12</span>.
+        </p>
+        
+        <p class="text-xs sm:text-base text-slate-400 uppercase tracking-widest mb-8 md:mb-10 max-w-xl px-4">
+          Con el equipo de marketing y operaciones de Mediexpertos Agency para el <strong class="text-slate-200">Dr. Juan Carlos Roa</strong>
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center w-full px-4 sm:px-0">
+          <a href="#entregables" class="w-full sm:w-auto px-8 py-3.5 bg-primary hover:bg-blue-600 text-white font-bold rounded-full text-sm sm:text-base shadow-lg transition-all text-center">
+            Explorar Plan Técnico
+          </a>
+          <a href="#contacto" class="w-full sm:w-auto px-8 py-3.5 bg-transparent border-2 border-white/30 text-white font-bold rounded-full text-sm sm:text-base transition-all text-center">
+            Agendar Kickoff
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6 mt-12 md:mt-16 max-w-4xl w-full px-2">
+          <div class="p-4 md:p-6 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 text-center">
+            <span class="block text-2xl md:text-3xl font-extrabold text-primary mb-1">110</span>
+            <span class="text-[9px] md:text-xs uppercase tracking-wider text-slate-400">Piezas Médicas</span>
+          </div>
+          <div class="p-4 md:p-6 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 text-center">
+            <span class="block text-2xl md:text-3xl font-extrabold text-accent-green mb-1">28</span>
+            <span class="text-[9px] md:text-xs uppercase tracking-wider text-slate-400">Activos Operativos</span>
+          </div>
+          <div class="p-4 md:p-6 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 text-center">
+            <span class="block text-2xl md:text-3xl font-extrabold text-primary mb-1">15</span>
+            <span class="text-[9px] md:text-xs uppercase tracking-wider text-slate-400">Neurocirujanos</span>
+          </div>
+          <div class="p-4 md:p-6 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 text-center">
+            <span class="block text-2xl md:text-3xl font-extrabold text-accent-green mb-1">5-8h</span>
+            <span class="text-[9px] md:text-xs uppercase tracking-wider text-slate-400">Carga Semanal</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="entregables" class="py-16 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-20">
+      <div class="mb-16 lg:mb-24">
+        <div class="text-center max-w-3xl mx-auto mb-10 lg:mb-16">
+          <span class="text-xs uppercase tracking-widest font-extrabold text-primary">Resultados Esperados</span>
+          <h3 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2 mb-4">Lo que estará entregado al final del día 90</h3>
+          <p class="text-sm md:text-base text-slate-500 dark:text-slate-400">Un ecosistema de marketing robusto y ético diseñado para posicionar la autoridad médica del Dr. Roa.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          <div class="p-6 md:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-primary-light dark:bg-blue-950 flex items-center justify-center text-primary mb-6">
+                <i class="fa-solid fa-users-viewfinder text-xl"></i>
+              </div>
+              <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-3">Muro de autoridad médica</h4>
+              <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">30 piezas publicadas en redes: Reels, carruseles, publicaciones estáticas y vídeos en YouTube.</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[10px] sm:text-xs font-semibold text-primary">
+              <span>CANAL CIUDADANO</span>
+              <span class="px-2 py-1 bg-primary-light dark:bg-blue-950 rounded">30 PIEZAS</span>
+            </div>
+          </div>
+          <div class="p-6 md:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-primary-light dark:bg-blue-950 flex items-center justify-center text-primary mb-6">
+                <i class="fa-solid fa-address-card text-xl"></i>
+              </div>
+              <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-3">Canales de autoridad activos</h4>
+              <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">Perfiles médicos optimizados de forma profesional en Doctoralia, TopDoctors, Google y LinkedIn.</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[10px] sm:text-xs font-semibold text-primary">
+              <span>CANAL INSTITUCIONAL</span>
+              <span class="px-2 py-1 bg-primary-light dark:bg-blue-950 rounded">4 PLATAFORMAS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cronograma" class="py-16 lg:py-24 bg-slate-100 dark:bg-slate-900/40 scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-12 lg:mb-16">
+          <span class="text-xs uppercase tracking-widest font-extrabold text-primary">Metodología y Tiempos</span>
+          <h3 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2 mb-4">El Cronograma del Trimestre</h3>
+        </div>
+
+        <div class="p-6 lg:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+            <h4 class="text-xl lg:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-3">
+              <i class="fa-solid fa-list-ol text-primary"></i>
+              <span>15 etapas del flujo operativo</span>
+            </h4>
+            <span class="text-xs text-slate-400 italic">Desliza para ver más etapas <i class="fa-solid fa-arrows-left-right ml-1"></i></span>
+          </div>
+
+          <div class="flex overflow-x-auto no-scrollbar gap-3 pb-4 mb-6 snap-x">
+            <button class="step-btn flex-shrink-0 w-24 snap-start p-3 rounded-xl border border-primary bg-primary text-white text-xs font-bold transition-all text-center flex flex-col items-center gap-1 focus:outline-none" data-step="1">
+              <span class="text-[10px] opacity-75">PASO 01</span>
+              <span class="truncate w-full font-semibold">Kickoff</span>
+            </button>
+            <button class="step-btn flex-shrink-0 w-24 snap-start p-3 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold transition-all text-center flex flex-col items-center gap-1 focus:outline-none" data-step="2">
+              <span class="text-[10px] text-slate-400">PASO 02</span>
+              <span class="truncate w-full font-semibold">Mapeo</span>
+            </button>
+            <button class="step-btn flex-shrink-0 w-24 snap-start p-3 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold transition-all text-center flex flex-col items-center gap-1 focus:outline-none" data-step="3">
+              <span class="text-[10px] text-slate-400">PASO 03</span>
+              <span class="truncate w-full font-semibold">Identidad</span>
+            </button>
+            <button class="step-btn flex-shrink-0 w-24 snap-start p-3 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold transition-all text-center flex flex-col items-center gap-1 focus:outline-none" data-step="4">
+              <span class="text-[10px] text-slate-400">PASO 04</span>
+              <span class="truncate w-full font-semibold">Estrategia</span>
+            </button>
+            <button class="step-btn flex-shrink-0 w-24 snap-start p-3 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold transition-all text-center flex flex-col items-center gap-1 focus:outline-none" data-step="5">
+              <span class="text-[10px] text-slate-400">PASO 05</span>
+              <span class="truncate w-full font-semibold">Guiones</span>
+            </button>
+            <button class="step-btn flex-shrink-0 w-24 snap-start p-3 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold transition-all text-center flex flex-col items-center gap-1 focus:outline-none" data-step="6">
+              <span class="text-[10px] text-slate-400">PASO 06</span>
+              <span class="truncate w-full font-semibold">Grabación</span>
+            </button>
+            <button class="step-btn flex-shrink-0 w-24 snap-start p-3 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold transition-all text-center flex flex-col items-center gap-1 focus:outline-none" data-step="7">
+              <span class="text-[10px] text-slate-400">PASO 07</span>
+              <span class="truncate w-full font-semibold">Edición</span>
+            </button>
+            </div>
+
+          <div id="step-content-panel" class="p-5 md:p-6 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 min-h-[140px]">
+            <h5 id="step-title" class="text-base md:text-lg font-bold text-primary mb-2">1. Kickoff y Alineación</h5>
+            <p id="step-description" class="text-xs md:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Reunión inicial de alineación estratégica entre el Dr. Juan Carlos Roa y el equipo de marketing digital de Mediexpertos.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="alianzas" class="py-16 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-20">
+      
+      <div class="p-6 lg:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <h4 class="text-xl lg:text-2xl font-bold text-slate-900 dark:text-white mb-2">Bases de Datos</h4>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">Directorio clínico preliminar de especialistas.</p>
+
+        <div class="flex overflow-x-auto no-scrollbar border-b border-slate-200 dark:border-slate-800 mb-6 gap-4 pb-1">
+          <button class="db-tab-btn whitespace-nowrap px-2 py-3 text-sm font-bold border-b-2 border-primary text-primary active focus:outline-none" data-tab="tab-neuro">
+            Neurocirujanos
+          </button>
+          <button class="db-tab-btn whitespace-nowrap px-2 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 dark:text-slate-400 focus:outline-none" data-tab="tab-premium">
+            Especialidades
+          </button>
+          <button class="db-tab-btn whitespace-nowrap px-2 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 dark:text-slate-400 focus:outline-none" data-tab="tab-inst">
+            Instituciones
+          </button>
+        </div>
+
+        <div id="tab-neuro" class="db-tab-content block overflow-x-auto pb-4">
+          <table class="w-full text-left border-collapse custom-table text-xs">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 whitespace-nowrap">
+                <th class="py-3 px-4 text-slate-400 font-bold uppercase">Médico Especialista</th>
+                <th class="py-3 px-4 text-slate-400 font-bold uppercase">Área de Enfoque</th>
+                <th class="py-3 px-4 text-slate-400 font-bold uppercase">Clínica / Hospital</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-600 dark:text-slate-400">
+              <tr>
+                <td class="py-4 px-4 font-bold text-slate-900 dark:text-white whitespace-nowrap">Dr. Carlos Gómez</td>
+                <td class="py-4 px-4 min-w-[200px]">Cirugía de columna mínimamente invasiva.</td>
+                <td class="py-4 px-4 whitespace-nowrap">Hospital Ángeles Lomas</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 font-bold text-slate-900 dark:text-white whitespace-nowrap">Dra. Sofía Martínez</td>
+                <td class="py-4 px-4 min-w-[200px]">Neurocirugía pediátrica y tumores.</td>
+                <td class="py-4 px-4 whitespace-nowrap">Centro Médico ABC</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="py-16 lg:py-24 bg-gradient-to-br from-slate-900 via-primary-dark to-slate-950 text-white scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+          
+          <div class="lg:col-span-5 p-6 lg:p-8 rounded-3xl bg-white text-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col justify-between order-first lg:order-last">
+            <div class="w-full">
+              <h4 class="text-xl font-bold text-slate-950 mb-1">Aprobación del Plan</h4>
+              <p class="text-xs text-slate-400 mb-6">Completa el formulario para formalizar el kickoff e iniciar el próximo lunes.</p>
+              
+              <form id="kickoff-form" class="space-y-4">
+                <div>
+                  <label for="doctor-name" class="block text-xs font-bold text-slate-400 uppercase mb-1">Nombre Completo</label>
+                  <input type="text" id="doctor-name" required value="Dr. Juan Carlos Roa" class="w-full px-4 py-3 md:py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-primary text-sm font-semibold">
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Fecha de Kickoff</label>
+                  <div class="grid grid-cols-5 gap-1 text-center text-[10px] md:text-xs">
+                    <button type="button" class="calendar-day p-2 md:p-2.5 border border-slate-100 rounded-xl bg-slate-50 hover:bg-slate-100 font-semibold focus:outline-none" data-date="Lun 15">
+                      <span>Lun</span>
+                      <span class="block text-sm font-bold mt-0.5">15</span>
+                    </button>
+                    <button type="button" class="calendar-day p-2 md:p-2.5 border border-slate-100 rounded-xl bg-slate-50 hover:bg-slate-100 font-semibold focus:outline-none calendar-day-active ring-2 ring-primary ring-offset-1" data-date="Mar 16">
+                      <span>Mar</span>
+                      <span class="block text-sm font-bold mt-0.5 text-primary">16</span>
+                    </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 bg-primary hover:bg-blue-600 text-white font-bold rounded-xl text-sm shadow-lg shadow-blue-500/20 active:scale-95 transition-all mt-4">
+                  Confirmar & Agendar
+                </button>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+  
+  <script src="app.js"></script>
+</body>
+</html>
