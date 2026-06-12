@@ -2,14 +2,16 @@
 <html lang="es" class="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kick off 90 Días - Dr. Juan Carlos Roa | Mediexpertos Agency</title>
   <meta name="description" content="Plan estratégico de posicionamiento y autoridad médica digital para el Dr. Juan Carlos Roa.">
   
+  <!-- CDNs: Tailwind, FontAwesome, Chart.js -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
+  <!-- Custom configuration for Tailwind -->
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -34,31 +36,25 @@
     }
   </script>
   <link rel="stylesheet" href="styles.css">
-  <style>
-    /* Adaptación iPhone: Ocultar barras de scroll nativas en contenedores horizontales para look tipo App */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-  </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
 
+  <!-- Progress Bar -->
   <div id="progress-bar" class="fixed top-0 left-0 h-1 bg-primary z-50 transition-all duration-100" style="width: 0%;"></div>
 
+  <!-- Header / Navigation -->
   <header class="sticky top-0 z-40 w-full border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md transition-colors">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <img src="assets/logo.png" alt="Mediexpertos Agency" class="h-8 md:h-10 w-auto object-contain">
+        <!-- Logo Image -->
+        <img src="assets/logo.png" alt="Mediexpertos Agency" class="h-10 w-auto object-contain">
         <div class="hidden md:block border-l border-slate-300 dark:border-slate-700 pl-3">
           <span class="text-xs uppercase tracking-wider font-semibold text-slate-400">PITCH DE AUTORIDAD</span>
           <h1 class="text-sm font-bold text-primary-dark dark:text-white">Dr. Juan Carlos Roa</h1>
         </div>
       </div>
       
+      <!-- Nav Menu (Desktop) -->
       <nav class="hidden lg:flex items-center gap-6 text-sm font-medium">
         <a href="#hero" class="hover:text-primary transition-colors text-primary font-semibold">Inicio</a>
         <a href="#entregables" class="hover:text-primary transition-colors">Entregables</a>
@@ -69,23 +65,28 @@
         <a href="#contacto" class="hover:text-primary transition-colors">Arranque</a>
       </nav>
 
-      <div class="flex items-center gap-2 md:gap-4">
+      <!-- Right controls -->
+      <div class="flex items-center gap-4">
+        <!-- Light/Dark Mode Switch -->
         <button id="theme-toggle" class="p-2.5 rounded-full bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all focus:outline-none" aria-label="Cambiar tema">
           <i id="theme-icon" class="fa-solid fa-moon"></i>
         </button>
         
-        <a href="#contacto" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary hover:bg-blue-600 text-white font-semibold text-sm shadow-md shadow-blue-500/10 transition-all">
+        <!-- Interactive CTA -->
+        <a href="#contacto" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary hover:bg-blue-600 text-white font-semibold text-sm shadow-md shadow-blue-500/10 hover:shadow-blue-500/20 hover:scale-105 active:scale-95 transition-all">
           <span>Arrancar Proyecto</span>
           <i class="fa-solid fa-arrow-right text-xs"></i>
         </a>
         
-        <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none" aria-label="Menú de navegación">
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Menú de navegación">
           <i class="fa-solid fa-bars text-xl"></i>
         </button>
       </div>
     </div>
 
-    <div id="mobile-menu" class="hidden lg:hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-4 space-y-3 transition-all absolute w-full shadow-lg">
+    <!-- Mobile Nav Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-4 space-y-3 transition-all">
       <a href="#hero" class="block py-2 text-sm font-semibold hover:text-primary transition-colors">Inicio</a>
       <a href="#entregables" class="block py-2 text-sm font-semibold hover:text-primary transition-colors">Entregables</a>
       <a href="#cronograma" class="block py-2 text-sm font-semibold hover:text-primary transition-colors">Plan 90 Días</a>
@@ -96,235 +97,1686 @@
     </div>
   </header>
 
+  <!-- Main Section container -->
   <main>
 
-    <section id="hero" class="relative min-h-[calc(100vh-80px)] flex items-center justify-center overflow-hidden bg-gradient-to-br from-slate-900 via-primary-dark to-slate-950 text-white py-12 lg:py-16 px-4">
+    <!-- SECTION 1: HERO (Slide 1 & 27 Intro) -->
+    <section id="hero" class="relative min-h-[calc(100vh-80px)] flex items-center justify-center overflow-hidden bg-gradient-to-br from-slate-900 via-primary-dark to-slate-950 text-white py-16 px-4">
+      <!-- Background neuron network grid visualization container (will be layered) -->
       <div class="absolute inset-0 opacity-15 pointer-events-none">
-        <div class="absolute w-[300px] md:w-[600px] h-[300px] md:h-[600px] rounded-full bg-primary/20 blur-[80px] md:blur-[120px] top-10 left-10"></div>
-        <div class="absolute w-[300px] md:w-[600px] h-[300px] md:h-[600px] rounded-full bg-accent-green/10 blur-[80px] md:blur-[120px] bottom-10 right-10"></div>
+        <div class="absolute w-[600px] h-[600px] rounded-full bg-primary/20 blur-[120px] top-10 left-10"></div>
+        <div class="absolute w-[600px] h-[600px] rounded-full bg-accent-green/10 blur-[120px] bottom-10 right-10"></div>
         <canvas id="neuron-canvas" class="w-full h-full"></canvas>
       </div>
 
       <div class="relative max-w-5xl mx-auto text-center z-10 flex flex-col items-center">
-        <div class="inline-flex items-center gap-2 px-3 md:px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 mb-6 md:mb-8 animate-fade-in text-center">
+        <!-- Client Tag / Agency Signature -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 mb-8 animate-fade-in">
           <i class="fa-solid fa-stethoscope text-accent-green"></i>
-          <span class="text-[10px] md:text-xs font-semibold tracking-widest uppercase truncate">Propuesta de Autoridad Médica Integral</span>
+          <span class="text-xs font-semibold tracking-widest uppercase">Propuesta de Autoridad Médica Integral</span>
         </div>
 
-        <h2 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight max-w-4xl mb-4 md:mb-6 leading-tight">
-          Kick off <span class="gradient-text block sm:inline">90 días</span>
+        <h2 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight max-w-4xl mb-6 leading-tight">
+          Kick off <span class="gradient-text">90 días</span>
         </h2>
         
-        <p class="text-lg sm:text-2xl text-slate-300 font-light max-w-3xl mb-4 px-2">
+        <p class="text-xl sm:text-2xl text-slate-300 font-light max-w-3xl mb-4">
           Lo que sucede entre la <span class="text-primary font-semibold">Semana 1</span> y la <span class="text-primary font-semibold">Semana 12</span>.
         </p>
         
-        <p class="text-xs sm:text-base text-slate-400 uppercase tracking-widest mb-8 md:mb-10 max-w-xl px-4">
+        <p class="text-sm sm:text-base text-slate-400 uppercase tracking-widest mb-10 max-w-xl">
           Con el equipo de marketing y operaciones de Mediexpertos Agency para el <strong class="text-slate-200">Dr. Juan Carlos Roa</strong>
         </p>
 
-        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center w-full px-4 sm:px-0">
-          <a href="#entregables" class="w-full sm:w-auto px-8 py-3.5 bg-primary hover:bg-blue-600 text-white font-bold rounded-full text-sm sm:text-base shadow-lg transition-all text-center">
+        <!-- CTAs -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <a href="#entregables" class="px-8 py-4 bg-primary hover:bg-blue-600 text-white font-bold rounded-full text-base shadow-lg shadow-blue-500/20 hover:scale-105 active:scale-95 transition-all w-full sm:w-auto">
             Explorar Plan Técnico
           </a>
-          <a href="#contacto" class="w-full sm:w-auto px-8 py-3.5 bg-transparent border-2 border-white/30 text-white font-bold rounded-full text-sm sm:text-base transition-all text-center">
+          <a href="#contacto" class="px-8 py-4 bg-transparent hover:bg-white/5 border-2 border-white/30 hover:border-white text-white font-bold rounded-full text-base hover:scale-105 active:scale-95 transition-all w-full sm:w-auto">
             Agendar Kickoff
           </a>
         </div>
 
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6 mt-12 md:mt-16 max-w-4xl w-full px-2">
-          <div class="p-4 md:p-6 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 text-center">
-            <span class="block text-2xl md:text-3xl font-extrabold text-primary mb-1">110</span>
-            <span class="text-[9px] md:text-xs uppercase tracking-wider text-slate-400">Piezas Médicas</span>
+        <!-- Floating metrics cards -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 max-w-4xl w-full">
+          <div class="p-6 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-primary/50 transition-all text-center">
+            <span class="block text-3xl font-extrabold text-primary mb-1">110</span>
+            <span class="text-xs uppercase tracking-wider text-slate-400">Piezas Médicas</span>
           </div>
-          <div class="p-4 md:p-6 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 text-center">
-            <span class="block text-2xl md:text-3xl font-extrabold text-accent-green mb-1">28</span>
-            <span class="text-[9px] md:text-xs uppercase tracking-wider text-slate-400">Activos Operativos</span>
+          <div class="p-6 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-accent-green/50 transition-all text-center">
+            <span class="block text-3xl font-extrabold text-accent-green mb-1">28</span>
+            <span class="text-xs uppercase tracking-wider text-slate-400">Activos Operativos</span>
           </div>
-          <div class="p-4 md:p-6 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 text-center">
-            <span class="block text-2xl md:text-3xl font-extrabold text-primary mb-1">15</span>
-            <span class="text-[9px] md:text-xs uppercase tracking-wider text-slate-400">Neurocirujanos</span>
+          <div class="p-6 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-primary/50 transition-all text-center">
+            <span class="block text-3xl font-extrabold text-primary mb-1">15</span>
+            <span class="text-xs uppercase tracking-wider text-slate-400">Neurocirujanos Aliados</span>
           </div>
-          <div class="p-4 md:p-6 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 text-center">
-            <span class="block text-2xl md:text-3xl font-extrabold text-accent-green mb-1">5-8h</span>
-            <span class="text-[9px] md:text-xs uppercase tracking-wider text-slate-400">Carga Semanal</span>
+          <div class="p-6 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-accent-green/50 transition-all text-center">
+            <span class="block text-3xl font-extrabold text-accent-green mb-1">5-8h</span>
+            <span class="text-xs uppercase tracking-wider text-slate-400">Carga del Médico</span>
           </div>
         </div>
       </div>
+
+      <!-- Arrow Down indicator -->
+      <div class="absolute bottom-6 left-1/2 -translate-x-1/2 text-slate-400 animate-bounce">
+        <a href="#entregables" aria-label="Ir a entregables"><i class="fa-solid fa-chevron-down text-xl"></i></a>
+      </div>
     </section>
 
-    <section id="entregables" class="py-16 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-20">
-      <div class="mb-16 lg:mb-24">
-        <div class="text-center max-w-3xl mx-auto mb-10 lg:mb-16">
+
+    <!-- SECTION 2: DATOS Y PROBLEMÁTICA (Slides 2, 3, 4, 5) -->
+    <section id="entregables" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-20">
+      
+      <!-- Slide 2: Lo que estará entregado al final del día 90 -->
+      <div class="mb-24">
+        <div class="text-center max-w-3xl mx-auto mb-16">
           <span class="text-xs uppercase tracking-widest font-extrabold text-primary">Resultados Esperados</span>
-          <h3 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2 mb-4">Lo que estará entregado al final del día 90</h3>
-          <p class="text-sm md:text-base text-slate-500 dark:text-slate-400">Un ecosistema de marketing robusto y ético diseñado para posicionar la autoridad médica del Dr. Roa.</p>
+          <h3 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2 mb-4">Lo que estará entregado al final del día 90</h3>
+          <p class="text-slate-500 dark:text-slate-400">Un ecosistema de marketing robusto y ético diseñado para posicionar la autoridad médica del Dr. Roa.</p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          <div class="p-6 md:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Card 1 -->
+          <div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 card-hover-effect flex flex-col justify-between">
             <div>
               <div class="w-12 h-12 rounded-2xl bg-primary-light dark:bg-blue-950 flex items-center justify-center text-primary mb-6">
                 <i class="fa-solid fa-users-viewfinder text-xl"></i>
               </div>
               <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-3">Muro de autoridad médica</h4>
-              <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">30 piezas publicadas en redes: Reels, carruseles, publicaciones estáticas y vídeos en YouTube.</p>
+              <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">30 piezas publicadas en redes: Reels, carruseles, publicaciones estáticas y vídeos en YouTube para captar al paciente general.</p>
             </div>
-            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[10px] sm:text-xs font-semibold text-primary">
+            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-primary">
               <span>CANAL CIUDADANO</span>
               <span class="px-2 py-1 bg-primary-light dark:bg-blue-950 rounded">30 PIEZAS</span>
             </div>
           </div>
-          <div class="p-6 md:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+          <!-- Card 2 -->
+          <div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 card-hover-effect flex flex-col justify-between">
             <div>
               <div class="w-12 h-12 rounded-2xl bg-primary-light dark:bg-blue-950 flex items-center justify-center text-primary mb-6">
                 <i class="fa-solid fa-address-card text-xl"></i>
               </div>
               <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-3">Canales de autoridad activos</h4>
-              <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">Perfiles médicos optimizados de forma profesional en Doctoralia, TopDoctors, Google y LinkedIn.</p>
+              <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">Perfiles médicos optimizados de forma profesional en Doctoralia, TopDoctors, Google Business Profile y LinkedIn.</p>
             </div>
-            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[10px] sm:text-xs font-semibold text-primary">
+            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-primary">
               <span>CANAL INSTITUCIONAL</span>
               <span class="px-2 py-1 bg-primary-light dark:bg-blue-950 rounded">4 PLATAFORMAS</span>
             </div>
           </div>
+          <!-- Card 3 -->
+          <div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 card-hover-effect flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-primary-light dark:bg-blue-950 flex items-center justify-center text-primary mb-6">
+                <i class="fa-solid fa-cubes text-xl"></i>
+              </div>
+              <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-3">Banco de 110 piezas médicas</h4>
+              <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">110 contenidos ya validados por el Dr. Roa en formato de texto, guiones detallados, imágenes y artículos científicos listos.</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-primary">
+              <span>ACTIVO DOCUMENTAL</span>
+              <span class="px-2 py-1 bg-primary-light dark:bg-blue-950 rounded">110 PIEZAS</span>
+            </div>
+          </div>
+          <!-- Card 4 -->
+          <div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 card-hover-effect flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-primary-light dark:bg-blue-950 flex items-center justify-center text-primary mb-6">
+                <i class="fa-solid fa-handshake-angle text-xl"></i>
+              </div>
+              <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-3">Colaboradores y aliados médicos</h4>
+              <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">Mapeo, base de datos y primer contacto estratégico con 15 neurocirujanos y cirujanos de columna de referencia nacional.</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-primary">
+              <span>CANAL GREMIAL</span>
+              <span class="px-2 py-1 bg-primary-light dark:bg-blue-950 rounded">15 ALIADOS</span>
+            </div>
+          </div>
+          <!-- Card 5 -->
+          <div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 card-hover-effect flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-primary-light dark:bg-blue-950 flex items-center justify-center text-primary mb-6">
+                <i class="fa-solid fa-medal text-xl"></i>
+              </div>
+              <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-3">Referencia y reputación</h4>
+              <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">Fichas técnicas de derivación en clínicas y hospitales de referencia con testimonios estructurados de pacientes reales.</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-primary">
+              <span>REPUTACIÓN</span>
+              <span class="px-2 py-1 bg-primary-light dark:bg-blue-950 rounded">FICHAS + RESEÑAS</span>
+            </div>
+          </div>
+          <!-- Card 6 -->
+          <div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 card-hover-effect flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-primary-light dark:bg-blue-950 flex items-center justify-center text-primary mb-6">
+                <i class="fa-solid fa-wallet text-xl"></i>
+              </div>
+              <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-3">Contenido listo para vender</h4>
+              <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">Páginas web de servicios, guías de tratamiento específicas y landing pages de conversión configuradas para la campaña comercial del mes 3.</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-primary">
+              <span>COMERCIAL</span>
+              <span class="px-2 py-1 bg-primary-light dark:bg-blue-950 rounded">LISTO MES 3</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Slide 2 Banner -->
+        <div class="mt-10 p-6 rounded-2xl bg-primary/5 dark:bg-primary/10 border border-primary/20 text-center">
+          <p class="text-sm md:text-base font-semibold text-primary-dark dark:text-blue-300">
+            <i class="fa-solid fa-bullseye text-accent-green mr-2"></i>
+            El objetivo principal es crear una Autoridad de Referencia Médica que atraiga pacientes de forma constante, sin depender de publicidad masiva o descuentos comerciales.
+          </p>
         </div>
       </div>
-    </section>
 
-    <section id="cronograma" class="py-16 lg:py-24 bg-slate-100 dark:bg-slate-900/40 scroll-mt-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div class="text-center max-w-3xl mx-auto mb-12 lg:mb-16">
-          <span class="text-xs uppercase tracking-widest font-extrabold text-primary">Metodología y Tiempos</span>
-          <h3 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2 mb-4">El Cronograma del Trimestre</h3>
+      <hr class="border-slate-200 dark:border-slate-800 mb-24">
+
+      <!-- Slide 3: Lo que SÍ es y lo que NO es este trimestre -->
+      <div class="mb-24">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <span class="text-xs uppercase tracking-widest font-extrabold text-slate-400">Alcance del Proyecto</span>
+          <h3 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2 mb-4">¿Qué SÍ es y qué NO es este trimestre?</h3>
+          <p class="text-slate-500 dark:text-slate-400">Alineación de expectativas comerciales y operativas para el primer trimestre de trabajo conjunto.</p>
         </div>
 
-        <div class="p-6 lg:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-            <h4 class="text-xl lg:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-3">
-              <i class="fa-solid fa-list-ol text-primary"></i>
-              <span>15 etapas del flujo operativo</span>
-            </h4>
-            <span class="text-xs text-slate-400 italic">Desliza para ver más etapas <i class="fa-solid fa-arrows-left-right ml-1"></i></span>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- Col 1: SÍ es -->
+          <div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-10 h-10 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-500">
+                <i class="fa-solid fa-circle-check text-lg"></i>
+              </div>
+              <h4 class="text-xl font-bold text-slate-900 dark:text-white">Lo que SÍ es</h4>
+            </div>
+            <ul class="space-y-4">
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-emerald-500 mt-1"></i>
+                <span class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"><strong class="text-slate-900 dark:text-white">Bases Sólidas:</strong> Sentar las bases de la autoridad médica y reputación digital del Dr. Roa.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-emerald-500 mt-1"></i>
+                <span class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"><strong class="text-slate-900 dark:text-white">Motor Editorial:</strong> Creación de un motor de contenido constante, escalable y ético.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-emerald-500 mt-1"></i>
+                <span class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"><strong class="text-slate-900 dark:text-white">Canales Orgánicos:</strong> Activar los canales principales de captación orgánica médica.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-emerald-500 mt-1"></i>
+                <span class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"><strong class="text-slate-900 dark:text-white">Alianzas de Derivación:</strong> Establecer las primeras relaciones de derivación con médicos aliados.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-emerald-500 mt-1"></i>
+                <span class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"><strong class="text-slate-900 dark:text-white">Piloto Comercial:</strong> Lanzar un piloto comercial controlado en el mes 3.</span>
+              </li>
+            </ul>
           </div>
 
-          <div class="flex overflow-x-auto no-scrollbar gap-3 pb-4 mb-6 snap-x">
-            <button class="step-btn flex-shrink-0 w-24 snap-start p-3 rounded-xl border border-primary bg-primary text-white text-xs font-bold transition-all text-center flex flex-col items-center gap-1 focus:outline-none" data-step="1">
+          <!-- Col 2: NO es (Crimson/Burgundy accent) -->
+          <div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm border-t-4 border-t-accent-burgundy">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-10 h-10 rounded-full bg-red-500/10 flex items-center justify-center text-accent-burgundy">
+                <i class="fa-solid fa-circle-xmark text-lg"></i>
+              </div>
+              <h4 class="text-xl font-bold text-slate-900 dark:text-white">Lo que NO es</h4>
+            </div>
+            <ul class="space-y-4">
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-xmark text-red-500 mt-1"></i>
+                <span class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"><strong class="text-slate-900 dark:text-white">Escalamiento Inmediato:</strong> Escalamiento masivo o campañas publicitarias agresivas sin validación.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-xmark text-red-500 mt-1"></i>
+                <span class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"><strong class="text-slate-900 dark:text-white">Saturación Comercial:</strong> Ventas descontroladas que saturen la agenda de consulta sin filtro médico previo.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-xmark text-red-500 mt-1"></i>
+                <span class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"><strong class="text-slate-900 dark:text-white">Conversión sin Fricción:</strong> Conversión automática al 100% (se requiere llamada telefónica y valoración del equipo).</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-xmark text-red-500 mt-1"></i>
+                <span class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"><strong class="text-slate-900 dark:text-white">Infoproductos:</strong> Lanzamientos de productos digitales o cursos online en este periodo inicial.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-xmark text-red-500 mt-1"></i>
+                <span class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"><strong class="text-slate-900 dark:text-white">Operación Autónoma:</strong> Trabajo completo de marketing digital sin participación o validación final del Dr. Roa.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <hr class="border-slate-200 dark:border-slate-800 mb-24">
+
+      <!-- Slide 5: Reframe del Pilar 3 (Autoridad Institucional) -->
+      <div>
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <span class="text-xs uppercase tracking-widest font-extrabold text-primary">Pilar Institucional</span>
+          <h3 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2 mb-4">Reframe del Pilar 3: Autoridad Institucional</h3>
+          <p class="text-slate-500 dark:text-slate-400">Cómo operamos las relaciones institucionales con rigor deontológico y ético.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+          <div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-6">
+                <div class="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center text-primary">
+                  <i class="fa-solid fa-check text-lg"></i>
+                </div>
+                <h4 class="text-xl font-bold text-slate-900 dark:text-white">Lo que SÍ se hace</h4>
+              </div>
+              <ul class="space-y-4">
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check-double text-primary mt-1"></i>
+                  <span class="text-sm text-slate-600 dark:text-slate-300">Mapear hospitales, clínicas clave y centros médicos estratégicos para derivaciones.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check-double text-primary mt-1"></i>
+                  <span class="text-sm text-slate-600 dark:text-slate-300">Acercamiento institucional digital y presentación formal del Dr. Roa con cartas de estilo clínico.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check-double text-primary mt-1"></i>
+                  <span class="text-sm text-slate-600 dark:text-slate-300">Búsqueda activa de médicos aliados para el flujo recíproco de derivación de pacientes.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check-double text-primary mt-1"></i>
+                  <span class="text-sm text-slate-600 dark:text-slate-300">Alianzas con laboratorios de diagnóstico y farmacias especializadas en patología de columna.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check-double text-primary mt-1"></i>
+                  <span class="text-sm text-slate-600 dark:text-slate-300">Organización de talleres educativos, sesiones clínicas conjuntas y seminarios científicos.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-8 pt-4 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-400">
+              *Enfoque en ética y reputación corporativa de salud.
+            </div>
+          </div>
+
+          <div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between border-t-4 border-t-accent-burgundy">
+            <div>
+              <div class="flex items-center gap-3 mb-6">
+                <div class="w-10 h-10 rounded-full bg-red-500/10 flex items-center justify-center text-accent-burgundy">
+                  <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+                </div>
+                <h4 class="text-xl font-bold text-slate-900 dark:text-white">Lo que NO se hace</h4>
+              </div>
+              <ul class="space-y-4">
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-ban text-red-500 mt-1"></i>
+                  <span class="text-sm text-slate-600 dark:text-slate-300">Cobro de comisiones ilegales o comisiones de derivación por enviar o recibir pacientes.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-ban text-red-500 mt-1"></i>
+                  <span class="text-sm text-slate-600 dark:text-slate-300">Acuerdos comerciales directos o esquemas de comisiones fuera del código de ética médica.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-ban text-red-500 mt-1"></i>
+                  <span class="text-sm text-slate-600 dark:text-slate-300">Promoción engañosa de servicios, garantías de resultados quirúrgicos o tratamientos mágicos.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-ban text-red-500 mt-1"></i>
+                  <span class="text-sm text-slate-600 dark:text-slate-300">Prácticas desleales de competencia o demeritar el trabajo de otros colegas cirujanos.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-8 pt-4 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-400">
+              *Estricta conformidad con el marco ético y la ley general de salud.
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    </section>
+
+    <!-- SECTION 3: MÓDULO TÉCNICO / CRONOGRAMA Y FASES (Slides 11, 13, 15) -->
+    <section id="cronograma" class="py-24 bg-slate-100 dark:bg-slate-900/40 scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <span class="text-xs uppercase tracking-widest font-extrabold text-primary">Metodología y Tiempos</span>
+          <h3 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2 mb-4">El Cronograma del Trimestre</h3>
+          <p class="text-slate-500 dark:text-slate-400">Tres movimientos estratégicos, una vista panorámica de 12 semanas y 15 etapas de extremo a extremo.</p>
+        </div>
+
+        <!-- Slide 11: El Trimestre en Tres Movimientos -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
+          <div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 card-hover-effect">
+            <span class="text-xs font-bold text-primary tracking-widest uppercase">MOVIMIENTO 1 • MES 1</span>
+            <h4 class="text-xl font-bold text-slate-900 dark:text-white mt-2 mb-4">Bases, Setup y Contenido</h4>
+            <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-400">
+              <li class="flex items-center gap-2"><i class="fa-solid fa-circle text-primary text-[6px]"></i> Setup técnico de perfiles y canales.</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-circle text-primary text-[6px]"></i> Creación del banco de 110 piezas.</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-circle text-primary text-[6px]"></i> Mapeo inicial de clínicas y aliados.</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-circle text-primary text-[6px]"></i> Diseño estructural de web y landings.</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-circle text-primary text-[6px]"></i> Inicio de publicación de Reels y Carruseles.</li>
+            </ul>
+          </div>
+          
+          <div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 card-hover-effect border-t-4 border-t-primary">
+            <span class="text-xs font-bold text-primary tracking-widest uppercase">MOVIMIENTO 2 • MES 2</span>
+            <h4 class="text-xl font-bold text-slate-900 dark:text-white mt-2 mb-4">Relaciones y Autoridad</h4>
+            <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-400">
+              <li class="flex items-center gap-2"><i class="fa-solid fa-circle text-primary text-[6px]"></i> Visitas presenciales a médicos y clínicas.</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-circle text-primary text-[6px]"></i> Distribución de fichas de derivación.</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-circle text-primary text-[6px]"></i> Posicionamiento gremial en LinkedIn.</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-circle text-primary text-[6px]"></i> Talleres formativos y webinars conjuntos.</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-circle text-primary text-[6px]"></i> Primeras derivaciones y feedback.</li>
+            </ul>
+          </div>
+
+          <div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 card-hover-effect">
+            <span class="text-xs font-bold text-primary tracking-widest uppercase">MOVIMIENTO 3 • MES 3</span>
+            <h4 class="text-xl font-bold text-slate-900 dark:text-white mt-2 mb-4">Conversión y Piloto</h4>
+            <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-400">
+              <li class="flex items-center gap-2"><i class="fa-solid fa-circle text-primary text-[6px]"></i> Lanzamiento oficial del sitio web optimizado.</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-circle text-primary text-[6px]"></i> Activación de campaña piloto en Meta Ads.</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-circle text-primary text-[6px]"></i> Consolidación de derivaciones cruzadas.</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-circle text-primary text-[6px]"></i> Seguimiento y cierre de cirugías candidatas.</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-circle text-primary text-[6px]"></i> Reporte de KPIs y ROI del piloto.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Slide 13: 12 Semanas, Vista Panorámica (Interactive Timeline Grid) -->
+        <div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm mb-20">
+          <h4 class="text-2xl font-bold text-slate-900 dark:text-white mb-8 flex items-center gap-3">
+            <i class="fa-solid fa-calendar-days text-primary"></i>
+            <span>12 semanas, vista panorámica de actividades</span>
+          </h4>
+          
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+            <!-- Sem 1-2 -->
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 timeline-card">
+              <span class="text-xs font-bold text-primary uppercase">Semanas 1 - 2</span>
+              <h5 class="font-bold text-sm text-slate-900 dark:text-white mt-1 mb-2">Planificación</h5>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Setup completo, aprobación de guiones, mapeo digital e identidad.</p>
+            </div>
+            <!-- Sem 3-4 -->
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 timeline-card">
+              <span class="text-xs font-bold text-primary uppercase">Semanas 3 - 4</span>
+              <h5 class="font-bold text-sm text-slate-900 dark:text-white mt-1 mb-2">Producción</h5>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Banco de contenidos inicial, primera grabación, copys redactados.</p>
+            </div>
+            <!-- Sem 5-6 -->
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 timeline-card">
+              <span class="text-xs font-bold text-primary uppercase">Semanas 5 - 6</span>
+              <h5 class="font-bold text-sm text-slate-900 dark:text-white mt-1 mb-2">Distribución</h5>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Lanzamiento de Reels, optimización de Doctoralia, perfiles activos.</p>
+            </div>
+            <!-- Sem 7-8 -->
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 timeline-card">
+              <span class="text-xs font-bold text-primary uppercase">Semanas 7 - 8</span>
+              <h5 class="font-bold text-sm text-slate-900 dark:text-white mt-1 mb-2">Relaciones</h5>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Visitas a consultorios, cartas formales, entrega de fichas físicas.</p>
+            </div>
+            <!-- Sem 9-10 -->
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 timeline-card">
+              <span class="text-xs font-bold text-primary uppercase">Semanas 9 - 10</span>
+              <h5 class="font-bold text-sm text-slate-900 dark:text-white mt-1 mb-2">Conversión</h5>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Lanzamiento web, campaña piloto digital, agendamientos WhatsApp.</p>
+            </div>
+            <!-- Sem 11-12 -->
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 timeline-card">
+              <span class="text-xs font-bold text-primary uppercase">Semanas 11 - 12</span>
+              <h5 class="font-bold text-sm text-slate-900 dark:text-white mt-1 mb-2">Análisis</h5>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Revisión de KPIs finales, conversiones y planificación del trimestre 2.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 15: 15 Etapas de Extremo a Extremo (Interactive Stepper) -->
+        <div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+            <h4 class="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-3">
+              <i class="fa-solid fa-list-ol text-primary"></i>
+              <span>15 etapas del flujo operativo, de extremo a extremo</span>
+            </h4>
+            <span class="text-xs text-slate-400 italic">Haz clic en cada paso para ver detalles del flujo</span>
+          </div>
+
+          <!-- Stepper indicators -->
+          <div class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-8 gap-4 mb-8">
+            <!-- Step Buttons will be rendered here dynamically or hardcoded with active states -->
+            <button class="step-btn p-3 rounded-xl border border-primary bg-primary text-white text-xs font-bold transition-all text-center flex flex-col items-center gap-1 focus:outline-none" data-step="1">
               <span class="text-[10px] opacity-75">PASO 01</span>
               <span class="truncate w-full font-semibold">Kickoff</span>
             </button>
-            <button class="step-btn flex-shrink-0 w-24 snap-start p-3 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold transition-all text-center flex flex-col items-center gap-1 focus:outline-none" data-step="2">
+            <button class="step-btn p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary text-slate-600 dark:text-slate-300 text-xs font-semibold transition-all text-center flex flex-col items-center gap-1 focus:outline-none" data-step="2">
               <span class="text-[10px] text-slate-400">PASO 02</span>
               <span class="truncate w-full font-semibold">Mapeo</span>
             </button>
-            <button class="step-btn flex-shrink-0 w-24 snap-start p-3 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold transition-all text-center flex flex-col items-center gap-1 focus:outline-none" data-step="3">
+            <button class="step-btn p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary text-slate-600 dark:text-slate-300 text-xs font-semibold transition-all text-center flex flex-col items-center gap-1 focus:outline-none" data-step="3">
               <span class="text-[10px] text-slate-400">PASO 03</span>
               <span class="truncate w-full font-semibold">Identidad</span>
             </button>
-            <button class="step-btn flex-shrink-0 w-24 snap-start p-3 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold transition-all text-center flex flex-col items-center gap-1 focus:outline-none" data-step="4">
+            <button class="step-btn p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary text-slate-600 dark:text-slate-300 text-xs font-semibold transition-all text-center flex flex-col items-center gap-1 focus:outline-none" data-step="4">
               <span class="text-[10px] text-slate-400">PASO 04</span>
               <span class="truncate w-full font-semibold">Estrategia</span>
             </button>
-            <button class="step-btn flex-shrink-0 w-24 snap-start p-3 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold transition-all text-center flex flex-col items-center gap-1 focus:outline-none" data-step="5">
+            <button class="step-btn p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary text-slate-600 dark:text-slate-300 text-xs font-semibold transition-all text-center flex flex-col items-center gap-1 focus:outline-none" data-step="5">
               <span class="text-[10px] text-slate-400">PASO 05</span>
               <span class="truncate w-full font-semibold">Guiones</span>
             </button>
-            <button class="step-btn flex-shrink-0 w-24 snap-start p-3 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold transition-all text-center flex flex-col items-center gap-1 focus:outline-none" data-step="6">
+            <button class="step-btn p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary text-slate-600 dark:text-slate-300 text-xs font-semibold transition-all text-center flex flex-col items-center gap-1 focus:outline-none" data-step="6">
               <span class="text-[10px] text-slate-400">PASO 06</span>
               <span class="truncate w-full font-semibold">Grabación</span>
             </button>
-            <button class="step-btn flex-shrink-0 w-24 snap-start p-3 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold transition-all text-center flex flex-col items-center gap-1 focus:outline-none" data-step="7">
+            <button class="step-btn p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary text-slate-600 dark:text-slate-300 text-xs font-semibold transition-all text-center flex flex-col items-center gap-1 focus:outline-none" data-step="7">
               <span class="text-[10px] text-slate-400">PASO 07</span>
               <span class="truncate w-full font-semibold">Edición</span>
             </button>
-            </div>
+            <button class="step-btn p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary text-slate-600 dark:text-slate-300 text-xs font-semibold transition-all text-center flex flex-col items-center gap-1 focus:outline-none" data-step="8">
+              <span class="text-[10px] text-slate-400">PASO 08</span>
+              <span class="truncate w-full font-semibold">Activos Web</span>
+            </button>
+            <button class="step-btn p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary text-slate-600 dark:text-slate-300 text-xs font-semibold transition-all text-center flex flex-col items-center gap-1 focus:outline-none" data-step="9">
+              <span class="text-[10px] text-slate-400">PASO 09</span>
+              <span class="truncate w-full font-semibold">Setup</span>
+            </button>
+            <button class="step-btn p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary text-slate-600 dark:text-slate-300 text-xs font-semibold transition-all text-center flex flex-col items-center gap-1 focus:outline-none" data-step="10">
+              <span class="text-[10px] text-slate-400">PASO 10</span>
+              <span class="truncate w-full font-semibold">Visitas</span>
+            </button>
+            <button class="step-btn p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary text-slate-600 dark:text-slate-300 text-xs font-semibold transition-all text-center flex flex-col items-center gap-1 focus:outline-none" data-step="11">
+              <span class="text-[10px] text-slate-400">PASO 11</span>
+              <span class="truncate w-full font-semibold">Alianzas</span>
+            </button>
+            <button class="step-btn p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary text-slate-600 dark:text-slate-300 text-xs font-semibold transition-all text-center flex flex-col items-center gap-1 focus:outline-none" data-step="12">
+              <span class="text-[10px] text-slate-400">PASO 12</span>
+              <span class="truncate w-full font-semibold">Piloto</span>
+            </button>
+            <button class="step-btn p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary text-slate-600 dark:text-slate-300 text-xs font-semibold transition-all text-center flex flex-col items-center gap-1 focus:outline-none" data-step="13">
+              <span class="text-[10px] text-slate-400">PASO 13</span>
+              <span class="truncate w-full font-semibold">Leads</span>
+            </button>
+            <button class="step-btn p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary text-slate-600 dark:text-slate-300 text-xs font-semibold transition-all text-center flex flex-col items-center gap-1 focus:outline-none" data-step="14">
+              <span class="text-[10px] text-slate-400">PASO 14</span>
+              <span class="truncate w-full font-semibold">Conversión</span>
+            </button>
+            <button class="step-btn p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary text-slate-600 dark:text-slate-300 text-xs font-semibold transition-all text-center flex flex-col items-center gap-1 focus:outline-none" data-step="15">
+              <span class="text-[10px] text-slate-400">PASO 15</span>
+              <span class="truncate w-full font-semibold">Cirugía</span>
+            </button>
+          </div>
 
-          <div id="step-content-panel" class="p-5 md:p-6 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 min-h-[140px]">
-            <h5 id="step-title" class="text-base md:text-lg font-bold text-primary mb-2">1. Kickoff y Alineación</h5>
-            <p id="step-description" class="text-xs md:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Reunión inicial de alineación estratégica entre el Dr. Juan Carlos Roa y el equipo de marketing digital de Mediexpertos.</p>
+          <!-- Stepper content panel -->
+          <div id="step-content-panel" class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 min-h-[140px]">
+            <h5 id="step-title" class="text-lg font-bold text-primary mb-2">1. Kickoff y Alineación</h5>
+            <p id="step-description" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Reunión inicial de alineación estratégica entre el Dr. Juan Carlos Roa y el equipo de marketing digital de Mediexpertos para definir prioridades, aprobar la guía clínica inicial y validar los accesos a canales.</p>
+          </div>
+          
+          <div class="mt-6 p-4 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs text-slate-400 text-center">
+            <i class="fa-solid fa-user-doctor text-primary mr-1"></i>
+            El proceso garantiza que el médico se concentre en la práctica clínica diaria mientras nosotros gestionamos toda la maquinaria de marketing médico.
           </div>
         </div>
 
       </div>
     </section>
 
-    <section id="alianzas" class="py-16 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-20">
+    <!-- SECTION 4: BANCO DE PIEZAS, CONTENIDOS & KPIs (Slides 4, 6, 7, 8, 12, 14, 19, 26) -->
+    <section id="contenido" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-20">
       
-      <div class="p-6 lg:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-        <h4 class="text-xl lg:text-2xl font-bold text-slate-900 dark:text-white mb-2">Bases de Datos</h4>
-        <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">Directorio clínico preliminar de especialistas.</p>
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs uppercase tracking-widest font-extrabold text-primary">Activos Editoriales</span>
+        <h3 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2 mb-4">Muro de Contenido y Banco de 110 Piezas</h3>
+        <p class="text-slate-500 dark:text-slate-400">Visualización interactiva de la distribución de contenidos, formatos específicos y KPIs esperados.</p>
+      </div>
 
-        <div class="flex overflow-x-auto no-scrollbar border-b border-slate-200 dark:border-slate-800 mb-6 gap-4 pb-1">
-          <button class="db-tab-btn whitespace-nowrap px-2 py-3 text-sm font-bold border-b-2 border-primary text-primary active focus:outline-none" data-tab="tab-neuro">
-            Neurocirujanos
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-20">
+        <!-- Chart Container (Slide 12 & 4 summary) -->
+        <div class="lg:col-span-5 p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between items-center text-center">
+          <div class="w-full">
+            <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Distribución del Banco de Contenidos</h4>
+            <p class="text-xs text-slate-400 mb-6">Haz clic en los sectores para ver el desglose en el panel derecho</p>
+          </div>
+          
+          <div class="relative w-64 h-64 mb-6">
+            <canvas id="pieces-chart"></canvas>
+            <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+              <span class="text-4xl font-extrabold text-slate-900 dark:text-white">110</span>
+              <span class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Piezas en 90 días</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 w-full text-left">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full" style="background-color: #3b8eed;"></span>
+              <span class="text-xs text-slate-600 dark:text-slate-400">Ciudadana (30)</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full" style="background-color: #8bc34a;"></span>
+              <span class="text-xs text-slate-600 dark:text-slate-400">Gremial (18)</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full" style="background-color: #0d1e3d;"></span>
+              <span class="text-xs text-slate-600 dark:text-slate-400">Institucional (28)</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full" style="background-color: #800020;"></span>
+              <span class="text-xs text-slate-600 dark:text-slate-400">Reputación (34)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive detail container (Slides 6, 7, 8) -->
+        <div id="chart-details-panel" class="lg:col-span-7 p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <!-- Slide 6 Content (Active initially) -->
+          <div id="detail-ciudadana" class="detail-panel space-y-6">
+            <div class="flex justify-between items-start">
+              <div>
+                <span class="text-xs uppercase tracking-widest font-extrabold text-primary">Pilar Ciudadana</span>
+                <h4 class="text-2xl font-bold text-slate-900 dark:text-white mt-1">Autoridad Ciudadana - 90 Días</h4>
+              </div>
+              <span class="px-3 py-1.5 rounded-full bg-blue-100 dark:bg-blue-950 text-xs font-bold text-primary">30 PIEZAS</span>
+            </div>
+            
+            <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+              Enfocado en educar y conectar con pacientes generales utilizando un lenguaje claro, eliminando la jerga médica pesada.
+            </p>
+
+            <div class="grid grid-cols-4 gap-4 py-4 border-y border-slate-100 dark:border-slate-800 text-center">
+              <div class="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl">
+                <span class="block text-2xl font-extrabold text-slate-900 dark:text-white">30</span>
+                <span class="text-[9px] uppercase tracking-wider text-slate-400 font-medium">Reels/Shorts</span>
+              </div>
+              <div class="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl">
+                <span class="block text-2xl font-extrabold text-slate-900 dark:text-white">24</span>
+                <span class="text-[9px] uppercase tracking-wider text-slate-400 font-medium">Carruseles</span>
+              </div>
+              <div class="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl">
+                <span class="block text-2xl font-extrabold text-slate-900 dark:text-white">4</span>
+                <span class="text-[9px] uppercase tracking-wider text-slate-400 font-medium">Artículos Web</span>
+              </div>
+              <div class="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl">
+                <span class="block text-2xl font-extrabold text-slate-900 dark:text-white">2/s</span>
+                <span class="text-[9px] uppercase tracking-wider text-slate-400 font-medium">Consultas Q&A</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+              <div>
+                <h5 class="font-bold text-slate-900 dark:text-white mb-2"><i class="fa-solid fa-photo-film text-primary mr-1"></i> Formatos de Contenido</h5>
+                <ul class="space-y-1.5 text-xs text-slate-500 dark:text-slate-400">
+                  <li>• Videos cortos de 60s (síntomas, consejos rápidos)</li>
+                  <li>• Carruseles visuales (paso a paso, anatomía de columna)</li>
+                  <li>• Artículos educativos estructurados para blog</li>
+                  <li>• Historias interactivas y cajas de preguntas en Instagram</li>
+                </ul>
+              </div>
+              <div>
+                <h5 class="font-bold text-slate-900 dark:text-white mb-2"><i class="fa-solid fa-list-check text-primary mr-1"></i> Temas Principales</h5>
+                <ul class="space-y-1.5 text-xs text-slate-500 dark:text-slate-400">
+                  <li>• Dolor de espalda baja y ciática</li>
+                  <li>• Hernias de disco: ¿Cuándo operar realmente?</li>
+                  <li>• Estenosis de canal lumbar: qué es y tratamientos</li>
+                  <li>• Ejercicios de higiene de columna y prevención</li>
+                  <li>• Testimonios y casos de éxito reales</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 7 Content -->
+          <div id="detail-gremial" class="detail-panel space-y-6 hidden">
+            <div class="flex justify-between items-start">
+              <div>
+                <span class="text-xs uppercase tracking-widest font-extrabold text-primary">Pilar Gremial</span>
+                <h4 class="text-2xl font-bold text-slate-900 dark:text-white mt-1">Autoridad Gremial - 90 Días</h4>
+              </div>
+              <span class="px-3 py-1.5 rounded-full bg-blue-100 dark:bg-blue-950 text-xs font-bold text-primary" style="background-color: rgba(139, 195, 74, 0.15); color: #7cb342;">18 PIEZAS</span>
+            </div>
+            
+            <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+              Posicionamiento B2B / Gremial orientado a establecer credibilidad científica y relaciones de derivación con otros médicos.
+            </p>
+
+            <div class="grid grid-cols-4 gap-4 py-4 border-y border-slate-100 dark:border-slate-800 text-center">
+              <div class="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl">
+                <span class="block text-2xl font-extrabold text-slate-900 dark:text-white">18</span>
+                <span class="text-[9px] uppercase tracking-wider text-slate-400 font-medium">Posts LinkedIn</span>
+              </div>
+              <div class="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl">
+                <span class="block text-2xl font-extrabold text-slate-900 dark:text-white">200+</span>
+                <span class="text-[9px] uppercase tracking-wider text-slate-400 font-medium">Colegas en Red</span>
+              </div>
+              <div class="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl">
+                <span class="block text-2xl font-extrabold text-slate-900 dark:text-white">60-80</span>
+                <span class="text-[9px] uppercase tracking-wider text-slate-400 font-medium">Médicos en Base</span>
+              </div>
+              <div class="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl">
+                <span class="block text-2xl font-extrabold text-slate-900 dark:text-white">8</span>
+                <span class="text-[9px] uppercase tracking-wider text-slate-400 font-medium">Sesiones Zoom</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+              <div>
+                <h5 class="font-bold text-slate-900 dark:text-white mb-2"><i class="fa-solid fa-users text-primary mr-1"></i> Formatos y Actividades</h5>
+                <ul class="space-y-1.5 text-xs text-slate-500 dark:text-slate-400">
+                  <li>• Casos clínicos complejos en LinkedIn con imágenes médicas</li>
+                  <li>• Artículos de opinión sobre avances en neurocirugía</li>
+                  <li>• Invitación formal a webinars de discusión de casos</li>
+                  <li>• Directorio de derivación y fichas de contacto médico</li>
+                </ul>
+              </div>
+              <div>
+                <h5 class="font-bold text-slate-900 dark:text-white mb-2"><i class="fa-solid fa-brain text-primary mr-1"></i> Temas Clave</h5>
+                <ul class="space-y-1.5 text-xs text-slate-500 dark:text-slate-400">
+                  <li>• Casos resueltos con cirugía mínimamente invasiva (MISS)</li>
+                  <li>• Abordaje endoscópico de columna: mitos y realidades</li>
+                  <li>• Complicaciones quirúrgicas: prevención y manejo</li>
+                  <li>• Novedades en instrumentación espinal y tecnología médica</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 8 Content -->
+          <div id="detail-institucional" class="detail-panel space-y-6 hidden">
+            <div class="flex justify-between items-start">
+              <div>
+                <span class="text-xs uppercase tracking-widest font-extrabold text-primary">Pilar Institucional</span>
+                <h4 class="text-2xl font-bold text-slate-900 dark:text-white mt-1">Autoridad Institucional Visible - 90 Días</h4>
+              </div>
+              <span class="px-3 py-1.5 rounded-full bg-blue-100 dark:bg-blue-950 text-xs font-bold text-primary" style="background-color: rgba(13, 30, 61, 0.15); color: #3b8eed;">28 PIEZAS</span>
+            </div>
+            
+            <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+              Consolidación de activos formales y de cara a las instituciones médicas, clínicas de prestigio y aseguradoras.
+            </p>
+
+            <div class="grid grid-cols-4 gap-4 py-4 border-y border-slate-100 dark:border-slate-800 text-center">
+              <div class="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl">
+                <span class="block text-2xl font-extrabold text-slate-900 dark:text-white">1</span>
+                <span class="text-[9px] uppercase tracking-wider text-slate-400 font-medium">Web Corporativa</span>
+              </div>
+              <div class="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl">
+                <span class="block text-2xl font-extrabold text-slate-900 dark:text-white">5</span>
+                <span class="text-[9px] uppercase tracking-wider text-slate-400 font-medium">Perfiles Opt.</span>
+              </div>
+              <div class="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl">
+                <span class="block text-2xl font-extrabold text-slate-900 dark:text-white">15</span>
+                <span class="text-[9px] uppercase tracking-wider text-slate-400 font-medium">Fichas Deriv.</span>
+              </div>
+              <div class="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl">
+                <span class="block text-2xl font-extrabold text-slate-900 dark:text-white">5</span>
+                <span class="text-[9px] uppercase tracking-wider text-slate-400 font-medium">Colaboraciones</span>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <h5 class="font-bold text-slate-900 dark:text-white text-sm"><i class="fa-solid fa-hospital text-primary mr-1"></i> Líneas de Acción e Implementación</h5>
+              <ul class="space-y-1.5 text-xs text-slate-500 dark:text-slate-400">
+                <li>• <strong class="text-slate-700 dark:text-slate-300">Páginas de Destino:</strong> Diseño de landing pages específicas para cada patología de columna.</li>
+                <li>• <strong class="text-slate-700 dark:text-slate-300">SEO Médico:</strong> Optimización de perfiles en Doctoralia, TopDoctors y Google Business Profile.</li>
+                <li>• <strong class="text-slate-700 dark:text-slate-300">Material de Derivación:</strong> Fichas de derivación impresas y digitales enviadas a médicos aliados.</li>
+                <li>• <strong class="text-slate-700 dark:text-slate-300">Cartas Clínicas:</strong> Cartas de presentación formal impresas dirigidas a directores de clínicas y aseguradoras.</li>
+                <li>• <strong class="text-slate-700 dark:text-slate-300">Convenios de Conveniencia:</strong> Envío de propuestas formales de convenios y acuerdos de derivación mutua.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Slide 12 Detail: Reputación -->
+          <div id="detail-reputacion" class="detail-panel space-y-6 hidden">
+            <div class="flex justify-between items-start">
+              <div>
+                <span class="text-xs uppercase tracking-widest font-extrabold text-primary">Pilar Reputación</span>
+                <h4 class="text-2xl font-bold text-slate-900 dark:text-white mt-1">Reputación y Testimonios - 90 Días</h4>
+              </div>
+              <span class="px-3 py-1.5 rounded-full bg-blue-100 dark:bg-blue-950 text-xs font-bold text-primary" style="background-color: rgba(128, 0, 32, 0.15); color: #800020;">34 PIEZAS</span>
+            </div>
+            
+            <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+              Consolidación del "Social Proof" mediante la recolección activa y estructurada de opiniones, reseñas en Doctoralia/Google y casos de éxito validados.
+            </p>
+
+            <div class="grid grid-cols-4 gap-4 py-4 border-y border-slate-100 dark:border-slate-800 text-center">
+              <div class="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl">
+                <span class="block text-2xl font-extrabold text-slate-900 dark:text-white">15+</span>
+                <span class="text-[9px] uppercase tracking-wider text-slate-400 font-medium">Opiniones Nuevas</span>
+              </div>
+              <div class="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl">
+                <span class="block text-2xl font-extrabold text-slate-900 dark:text-white">4.8+</span>
+                <span class="text-[9px] uppercase tracking-wider text-slate-400 font-medium">Calificación Promedio</span>
+              </div>
+              <div class="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl">
+                <span class="block text-2xl font-extrabold text-slate-900 dark:text-white">20+</span>
+                <span class="text-[9px] uppercase tracking-wider text-slate-400 font-medium">Reseñas Google</span>
+              </div>
+              <div class="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl">
+                <span class="block text-2xl font-extrabold text-slate-900 dark:text-white">100%</span>
+                <span class="text-[9px] uppercase tracking-wider text-slate-400 font-medium">Casos Validados</span>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <h5 class="font-bold text-slate-900 dark:text-white text-sm"><i class="fa-solid fa-star text-primary mr-1"></i> Estrategia de Reputación y Reseñas</h5>
+              <ul class="space-y-1.5 text-xs text-slate-500 dark:text-slate-400">
+                <li>• <strong class="text-slate-700 dark:text-slate-300">Recolección de Testimonios:</strong> Protocolo en consultorio por parte del asistente médico post-operación.</li>
+                <li>• <strong class="text-slate-700 dark:text-slate-300">Doctoralia Premium:</strong> Posicionamiento por encima de la competencia en el buscador interno de la app médica.</li>
+                <li>• <strong class="text-slate-700 dark:text-slate-300">Google Business Profile:</strong> Sistema automatizado con código QR para facilitar el envío de reseñas positivas.</li>
+                <li>• <strong class="text-slate-700 dark:text-slate-300">Filtro de Casos de Éxito:</strong> Documentación detallada del paciente: antes, durante y su recuperación a los 3 meses.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 26: Cómo se verá cada tipo de pieza del plan (Grid de 9) -->
+      <div class="mb-24">
+        <h4 class="text-2xl font-bold text-slate-900 dark:text-white mb-8 text-center md:text-left">
+          <i class="fa-solid fa-images text-primary mr-2"></i>
+          ¿Cómo se verá cada tipo de pieza del plan?
+        </h4>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-primary/50 transition-all">
+            <span class="text-[10px] font-bold text-slate-400 block mb-1">01 • PIEZAS CIUDADANAS (3)</span>
+            <h5 class="font-bold text-slate-900 dark:text-white mb-2">Reels médicos</h5>
+            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Videos cortos de patología en 60s, subtitulados en lenguaje sencillo de paciente (ej. 3 mitos sobre ciática).</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-primary/50 transition-all">
+            <span class="text-[10px] font-bold text-slate-400 block mb-1">02 • PIEZAS CIUDADANAS (3)</span>
+            <h5 class="font-bold text-slate-900 dark:text-white mb-2">Carruseles educativos</h5>
+            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Gráficos interactivos en Instagram sobre anatomía de la hernia de disco y ejercicios saludables.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-primary/50 transition-all">
+            <span class="text-[10px] font-bold text-slate-400 block mb-1">03 • PIEZAS GREMIALES (3)</span>
+            <h5 class="font-bold text-slate-900 dark:text-white mb-2">Posts de LinkedIn médicos</h5>
+            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Discusión científica de técnica quirúrgica MISS y casos clínicos reales documentados para colegas.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-primary/50 transition-all">
+            <span class="text-[10px] font-bold text-slate-400 block mb-1">04 • PIEZAS REPUTACIONALES (2)</span>
+            <h5 class="font-bold text-slate-900 dark:text-white mb-2">Newsletters médicos</h5>
+            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Boletín mensual con consejos de higiene de columna para pacientes y médicos en nuestra base de datos.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-primary/50 transition-all">
+            <span class="text-[10px] font-bold text-slate-400 block mb-1">05 • PIEZAS INSTITUCIONALES (2)</span>
+            <h5 class="font-bold text-slate-900 dark:text-white mb-2">Páginas web de médicos</h5>
+            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Biografía del Dr. Roa, clínicas donde opera y formas de contacto, diseñada para posicionamiento orgánico (SEO).</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-primary/50 transition-all">
+            <span class="text-[10px] font-bold text-slate-400 block mb-1">06 • PIEZAS GREMIALES (2)</span>
+            <h5 class="font-bold text-slate-900 dark:text-white mb-2">Páginas de publicaciones e investigación</h5>
+            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Repositorio científico digital en la web con los papers y congresos en los que participa el Dr. Roa.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-primary/50 transition-all">
+            <span class="text-[10px] font-bold text-slate-400 block mb-1">07 • PIEZAS COMERCIALES (2)</span>
+            <h5 class="font-bold text-slate-900 dark:text-white mb-2">Páginas de segunda opinión</h5>
+            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Landing pages destinadas a pacientes que buscan reconfirmar un diagnóstico de cirugía de columna.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-primary/50 transition-all">
+            <span class="text-[10px] font-bold text-slate-400 block mb-1">08 • PIEZAS INSTITUCIONALES (2)</span>
+            <h5 class="font-bold text-slate-900 dark:text-white mb-2">Páginas de hospital / instituto</h5>
+            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Dossier corporativo digital e impreso para el cierre de convenios y acuerdos con clínicas de referencia.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-primary/50 transition-all">
+            <span class="text-[10px] font-bold text-slate-400 block mb-1">09 • PIEZAS OPERATIVAS (2)</span>
+            <h5 class="font-bold text-slate-900 dark:text-white mb-2">Dashboards / reportes de médicos</h5>
+            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Informes mensuales automatizados con las métricas de tráfico, leads, citas agendadas y cirugías del pilar.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 14: 28 activos operativos al final del trimestre (Interactive accordion grouping) -->
+      <div class="p-8 rounded-3xl bg-slate-100 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800">
+        <h4 class="text-2xl font-bold text-slate-900 dark:text-white mb-2">
+          <i class="fa-solid fa-folder-open text-primary mr-2"></i>
+          28 activos operativos al final del trimestre
+        </h4>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-8">Todos los activos que quedarán en propiedad y bajo control absoluto del Dr. Roa.</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <span class="text-xs font-bold text-primary uppercase block mb-3">Activos Web & Landings (5)</span>
+            <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-400">
+              <li><i class="fa-solid fa-code text-[10px] mr-1.5 text-primary"></i> 1 Web corporativa optimizada</li>
+              <li><i class="fa-solid fa-code text-[10px] mr-1.5 text-primary"></i> 3 Landing pages de conversión</li>
+              <li><i class="fa-solid fa-code text-[10px] mr-1.5 text-primary"></i> 1 Perfil de Doctoralia premium</li>
+              <li><i class="fa-solid fa-code text-[10px] mr-1.5 text-primary"></i> 1 Perfil de TopDoctors optimizado</li>
+              <li><i class="fa-solid fa-code text-[10px] mr-1.5 text-primary"></i> 1 Google Business Profile</li>
+            </ul>
+          </div>
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <span class="text-xs font-bold text-accent-green uppercase block mb-3">Video y Redes (33 piezas)</span>
+            <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-400">
+              <li><i class="fa-solid fa-video text-[10px] mr-1.5 text-accent-green"></i> 10 Reels médicos editados</li>
+              <li><i class="fa-solid fa-video text-[10px] mr-1.5 text-accent-green"></i> 10 Carruseles educativos</li>
+              <li><i class="fa-solid fa-video text-[10px] mr-1.5 text-accent-green"></i> 5 Artículos de blog extensos</li>
+              <li><i class="fa-solid fa-video text-[10px] mr-1.5 text-accent-green"></i> 8 Casos clínicos en LinkedIn</li>
+              <li><i class="fa-solid fa-video text-[10px] mr-1.5 text-accent-green"></i> 5 Presentaciones institucionales</li>
+            </ul>
+          </div>
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <span class="text-xs font-bold text-primary uppercase block mb-3">Relación y Papelería (19)</span>
+            <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-400">
+              <li><i class="fa-solid fa-file-invoice-dollar text-[10px] mr-1.5 text-primary"></i> 1 Ficha de derivación impresa</li>
+              <li><i class="fa-solid fa-file-invoice-dollar text-[10px] mr-1.5 text-primary"></i> 1 Dossier de presentación médica</li>
+              <li><i class="fa-solid fa-file-invoice-dollar text-[10px] mr-1.5 text-primary"></i> 1 Propuesta de convenio clínico</li>
+              <li><i class="fa-solid fa-file-invoice-dollar text-[10px] mr-1.5 text-primary"></i> 15 Cartas de presentación formal</li>
+              <li><i class="fa-solid fa-file-invoice-dollar text-[10px] mr-1.5 text-primary"></i> 1 Formulario de contacto digital</li>
+            </ul>
+          </div>
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <span class="text-xs font-bold text-accent-green uppercase block mb-3">Campañas y Tecnología (7)</span>
+            <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-400">
+              <li><i class="fa-solid fa-gears text-[10px] mr-1.5 text-accent-green"></i> 1 Cuenta de Meta Ads configurada</li>
+              <li><i class="fa-solid fa-gears text-[10px] mr-1.5 text-accent-green"></i> 3 Campañas de anuncios diseñadas</li>
+              <li><i class="fa-solid fa-gears text-[10px] mr-1.5 text-accent-green"></i> 1 Sistema agendamiento WhatsApp</li>
+              <li><i class="fa-solid fa-gears text-[10px] mr-1.5 text-accent-green"></i> 1 CRM / base de datos básico</li>
+              <li><i class="fa-solid fa-gears text-[10px] mr-1.5 text-accent-green"></i> 1 Reporte de KPIs automático</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- SECTION 5: OPERACIONES, EQUIPO, TIEMPOS & RIESGOS (Slides 16, 17, 18, 20) -->
+    <section id="operaciones" class="py-24 bg-slate-100 dark:bg-slate-900/40 scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <span class="text-xs uppercase tracking-widest font-extrabold text-primary">Gestión Operativa</span>
+          <h3 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2 mb-4">Operaciones, Carga y Riesgos</h3>
+          <p class="text-slate-500 dark:text-slate-400">La distribución semanal del equipo, el tiempo optimizado del Dr. Roa y la mitigación de 6 riesgos críticos.</p>
+        </div>
+
+        <!-- Slide 17: Tiempo del Dr. Roa (5 a 8 horas semanales) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-20 items-stretch">
+          <div class="lg:col-span-5 p-8 rounded-3xl bg-primary-dark dark:bg-slate-900 text-white border border-slate-800 shadow-sm flex flex-col justify-between text-center relative overflow-hidden">
+            <!-- Background element -->
+            <div class="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-primary/20 blur-[50px]"></div>
+            
+            <div>
+              <span class="text-xs font-bold tracking-widest text-accent-green uppercase block mb-4">Carga Semanal del Dr. Roa</span>
+              <h4 class="text-xl font-bold text-white mb-8">Tiempo requerido del médico</h4>
+            </div>
+
+            <div class="my-6">
+              <span class="block text-5xl md:text-6xl font-extrabold text-white leading-none">5 - 8 h</span>
+              <span class="text-xs uppercase tracking-widest text-slate-400 mt-2 block font-semibold">HORAS SEMANALES MÁXIMAS</span>
+            </div>
+
+            <p class="text-sm text-slate-300 font-light mt-8">
+              Este plan de posicionamiento está milimétricamente estructurado para optimizar el tiempo de consulta diaria del Dr. Roa sin interferir en su agenda quirúrgica ni su práctica médica.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+            <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-6">Desglose Semanal de Tareas del Médico</h4>
+            <div class="space-y-4">
+              <div class="flex items-center justify-between text-sm">
+                <span class="text-slate-600 dark:text-slate-400 font-medium">Validación de temas y guiones de contenido</span>
+                <span class="font-bold text-primary">1.0 hora / sem</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full">
+                <div class="h-full bg-primary rounded-full" style="width: 15%;"></div>
+              </div>
+              
+              <div class="flex items-center justify-between text-sm">
+                <span class="text-slate-600 dark:text-slate-400 font-medium">Sesión de grabación mensual (3 horas al mes)</span>
+                <span class="font-bold text-primary">0.75 horas / sem</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full">
+                <div class="h-full bg-primary rounded-full" style="width: 12%;"></div>
+              </div>
+
+              <div class="flex items-center justify-between text-sm">
+                <span class="text-slate-600 dark:text-slate-400 font-medium">Reunión de alineación semanal (Lunes)</span>
+                <span class="font-bold text-primary">1.0 hora / sem</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full">
+                <div class="h-full bg-primary rounded-full" style="width: 15%;"></div>
+              </div>
+
+              <div class="flex items-center justify-between text-sm">
+                <span class="text-slate-600 dark:text-slate-400 font-medium">Atención de segundas opiniones clínicas digitales</span>
+                <span class="font-bold text-primary">1.5 horas / sem</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full">
+                <div class="h-full bg-primary rounded-full" style="width: 20%;"></div>
+              </div>
+
+              <div class="flex items-center justify-between text-sm">
+                <span class="text-slate-600 dark:text-slate-400 font-medium">Reuniones y visitas de alianzas clínicas</span>
+                <span class="font-bold text-primary">1.0 hora / sem</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full">
+                <div class="h-full bg-primary rounded-full" style="width: 15%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 16: 11 roles, carga semanal estimada (Interactive Searchable Table) -->
+        <div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm mb-20">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+            <div>
+              <h4 class="text-xl font-bold text-slate-900 dark:text-white">
+                <i class="fa-solid fa-users-gear text-primary mr-2"></i>
+                11 roles involucrados, carga semanal estimada
+              </h4>
+              <p class="text-xs text-slate-400">Filtrar u organizar el equipo multidisciplinar que operará la estrategia.</p>
+            </div>
+            
+            <!-- Table search input -->
+            <div class="relative w-full md:w-72">
+              <input type="text" id="role-search" placeholder="Buscar rol o responsabilidad..." class="w-full px-4 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:border-primary">
+              <i class="fa-solid fa-magnifying-glass absolute right-4 top-3 text-slate-400 text-sm"></i>
+            </div>
+          </div>
+
+          <!-- Table Container -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse custom-table">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-800">
+                  <th class="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider">Rol en el Equipo</th>
+                  <th class="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider">Responsabilidad Principal</th>
+                  <th class="py-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-wider text-right">Carga Semanal</th>
+                </tr>
+              </thead>
+              <tbody id="roles-table-body" class="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+                <!-- Row 1 -->
+                <tr class="role-row">
+                  <td class="py-4 px-6 font-semibold text-slate-900 dark:text-white">Director de Estrategia</td>
+                  <td class="py-4 px-6 text-slate-500 dark:text-slate-400">Dirección general de proyecto, negociación de alianzas y estrategia comercial.</td>
+                  <td class="py-4 px-6 text-right font-bold text-primary">4 horas</td>
+                </tr>
+                <!-- Row 2 -->
+                <tr class="role-row">
+                  <td class="py-4 px-6 font-semibold text-slate-900 dark:text-white">Consultor de Marketing Médico</td>
+                  <td class="py-4 px-6 text-slate-500 dark:text-slate-400">Coordinación, visitas presenciales a clínicas y relaciones gremiales.</td>
+                  <td class="py-4 px-6 text-right font-bold text-primary">8 horas</td>
+                </tr>
+                <!-- Row 3 -->
+                <tr class="role-row">
+                  <td class="py-4 px-6 font-semibold text-slate-900 dark:text-white">Redactor de Contenido Científico</td>
+                  <td class="py-4 px-6 text-slate-500 dark:text-slate-400">Redacción de artículos de blog, guiones de Reels y documentación de casos clínicos.</td>
+                  <td class="py-4 px-6 text-right font-bold text-primary">6 horas</td>
+                </tr>
+                <!-- Row 4 -->
+                <tr class="role-row">
+                  <td class="py-4 px-6 font-semibold text-slate-900 dark:text-white">Diseñador Gráfico UI/UX</td>
+                  <td class="py-4 px-6 text-slate-500 dark:text-slate-400">Identidad visual de piezas, posts, carruseles, papelería y landing pages.</td>
+                  <td class="py-4 px-6 text-right font-bold text-primary">10 horas</td>
+                </tr>
+                <!-- Row 5 -->
+                <tr class="role-row">
+                  <td class="py-4 px-6 font-semibold text-slate-900 dark:text-white">Social Media Manager</td>
+                  <td class="py-4 px-6 text-slate-500 dark:text-slate-400">Programación, publicación, interacción y gestión de reseñas en Google/Doctoralia.</td>
+                  <td class="py-4 px-6 text-right font-bold text-primary">5 horas</td>
+                </tr>
+                <!-- Row 6 -->
+                <tr class="role-row">
+                  <td class="py-4 px-6 font-semibold text-slate-900 dark:text-white">Editor de Video</td>
+                  <td class="py-4 px-6 text-slate-500 dark:text-slate-400">Edición de Reels y TikToks médicos, efectos visuales y subtitulaje.</td>
+                  <td class="py-4 px-6 text-right font-bold text-primary">8 horas</td>
+                </tr>
+                <!-- Row 7 -->
+                <tr class="role-row">
+                  <td class="py-4 px-6 font-semibold text-slate-900 dark:text-white">Desarrollador Web</td>
+                  <td class="py-4 px-6 text-slate-500 dark:text-slate-400">Programación de la web corporativa oficial y las landing pages de conversión.</td>
+                  <td class="py-4 px-6 text-right font-bold text-primary">12 horas</td>
+                </tr>
+                <!-- Row 8 -->
+                <tr class="role-row">
+                  <td class="py-4 px-6 font-semibold text-slate-900 dark:text-white">Especialista en Tráfico Digital</td>
+                  <td class="py-4 px-6 text-slate-500 dark:text-slate-400">Configuración, lanzamiento y optimización periódica de campañas Meta Ads.</td>
+                  <td class="py-4 px-6 text-right font-bold text-primary">4 horas</td>
+                </tr>
+                <!-- Row 9 -->
+                <tr class="role-row">
+                  <td class="py-4 px-6 font-semibold text-slate-900 dark:text-white">Copywriter Médico</td>
+                  <td class="py-4 px-6 text-slate-500 dark:text-slate-400">Redacción médica publicitaria especializada, cartas y fichas de derivación.</td>
+                  <td class="py-4 px-6 text-right font-bold text-primary">4 horas</td>
+                </tr>
+                <!-- Row 10 -->
+                <tr class="role-row">
+                  <td class="py-4 px-6 font-semibold text-slate-900 dark:text-white">Asistente de Operaciones</td>
+                  <td class="py-4 px-6 text-slate-500 dark:text-slate-400">Soporte directo al Dr. Roa en consultorio y agendamiento clínico de leads.</td>
+                  <td class="py-4 px-6 text-right font-bold text-primary">8 horas</td>
+                </tr>
+                <!-- Row 11 -->
+                <tr class="role-row">
+                  <td class="py-4 px-6 font-semibold text-slate-900 dark:text-white">Dr. Juan Carlos Roa (Médico)</td>
+                  <td class="py-4 px-6 text-slate-500 dark:text-slate-400">Validación médica de guiones, grabaciones personales y alianzas gremiales.</td>
+                  <td class="py-4 px-6 text-right font-bold text-primary">5-8 horas</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <!-- Slide 18: Información para activar desde la semana 1 -->
+          <div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+            <div>
+              <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-6">
+                <i class="fa-solid fa-clipboard-question text-primary mr-2"></i>
+                Información para activar el Pilar 3 desde la Semana 1
+              </h4>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mb-6 leading-relaxed">
+                Necesitamos recopilar este checklist de insumos médicos en las primeras sesiones de alineación para arrancar la maquinaria.
+              </p>
+              
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                  <span class="text-[10px] font-bold text-primary uppercase block">01 • ACADÉMICO</span>
+                  <p class="text-xs text-slate-600 dark:text-slate-400 font-semibold mt-1">Currículum y Certificados</p>
+                  <span class="text-[10px] text-slate-400 block mt-1">Títulos, congresos y membresías.</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                  <span class="text-[10px] font-bold text-primary uppercase block">02 • CLÍNICO</span>
+                  <p class="text-xs text-slate-600 dark:text-slate-400 font-semibold mt-1">Servicios y Tratamientos</p>
+                  <span class="text-[10px] text-slate-400 block mt-1">Listado de cirugías y consultas.</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                  <span class="text-[10px] font-bold text-primary uppercase block">03 • INFRAESTRUCTURA</span>
+                  <p class="text-xs text-slate-600 dark:text-slate-400 font-semibold mt-1">Clínicas y Consultorios</p>
+                  <span class="text-[10px] text-slate-400 block mt-1">Direcciones físicas y horarios.</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                  <span class="text-[10px] font-bold text-primary uppercase block">04 • CASOS CLÍNICOS</span>
+                  <p class="text-xs text-slate-600 dark:text-slate-400 font-semibold mt-1">Casos de Éxito y Material</p>
+                  <span class="text-[10px] text-slate-400 block mt-1">Radiografías e imágenes clínicas.</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                  <span class="text-[10px] font-bold text-primary uppercase block">05 • BRANDING</span>
+                  <p class="text-xs text-slate-600 dark:text-slate-400 font-semibold mt-1">Fotos y Videos Personales</p>
+                  <span class="text-[10px] text-slate-400 block mt-1">Sesión formal e imágenes de quirófano.</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                  <span class="text-[10px] font-bold text-primary uppercase block">06 • GREMIAL</span>
+                  <p class="text-xs text-slate-600 dark:text-slate-400 font-semibold mt-1">Directorio de Médicos</p>
+                  <span class="text-[10px] text-slate-400 block mt-1">Colegas a prospectar en el plan.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 20: 6 riesgos críticos del trimestre y su mitigación (Interactive crimson/burgundy Accordion) -->
+          <div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm border-t-4 border-t-accent-burgundy">
+            <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
+              <i class="fa-solid fa-shield-virus text-accent-burgundy"></i>
+              <span>6 riesgos críticos del trimestre y mitigación</span>
+            </h4>
+            <p class="text-xs text-slate-400 mb-6">Haz clic sobre un riesgo crítico para desplegar el plan de contingencia diseñado.</p>
+
+            <div class="space-y-3">
+              <!-- Risk 1 -->
+              <div class="border border-slate-100 dark:border-slate-800 rounded-xl overflow-hidden">
+                <button class="w-full text-left p-4 bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-between text-sm font-bold text-slate-900 dark:text-white focus:outline-none accordion-toggle" data-target="risk-1">
+                  <span>1. Falta de tiempo del Dr. Roa para grabar o validar</span>
+                  <i class="fa-solid fa-chevron-down text-slate-400 transition-transform"></i>
+                </button>
+                <div id="risk-1" class="accordion-content hidden p-4 bg-white dark:bg-slate-900 text-xs text-slate-500 dark:text-slate-400 leading-relaxed border-t border-slate-100 dark:border-slate-800">
+                  <strong class="text-accent-burgundy block mb-1">Plan de Mitigación:</strong>
+                  Agendamos una única sesión de grabación mensual de 3 horas. Pre-aprobamos los guiones clínicos en un formato rápido de validación 15 días antes para agilizar el flujo.
+                </div>
+              </div>
+              
+              <!-- Risk 2 -->
+              <div class="border border-slate-100 dark:border-slate-800 rounded-xl overflow-hidden">
+                <button class="w-full text-left p-4 bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-between text-sm font-bold text-slate-900 dark:text-white focus:outline-none accordion-toggle" data-target="risk-2">
+                  <span>2. Retraso en la aprobación de contenidos médicos</span>
+                  <i class="fa-solid fa-chevron-down text-slate-400 transition-transform"></i>
+                </button>
+                <div id="risk-2" class="accordion-content hidden p-4 bg-white dark:bg-slate-900 text-xs text-slate-500 dark:text-slate-400 leading-relaxed border-t border-slate-100 dark:border-slate-800">
+                  <strong class="text-accent-burgundy block mb-1">Plan de Mitigación:</strong>
+                  Implementación de un calendario de publicaciones programado con 15 días de anticipación; aprobación rápida mediante plantillas estandarizadas.
+                </div>
+              </div>
+
+              <!-- Risk 3 -->
+              <div class="border border-slate-100 dark:border-slate-800 rounded-xl overflow-hidden">
+                <button class="w-full text-left p-4 bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-between text-sm font-bold text-slate-900 dark:text-white focus:outline-none accordion-toggle" data-target="risk-3">
+                  <span>3. Dificultad para agendar visitas con médicos aliados</span>
+                  <i class="fa-solid fa-chevron-down text-slate-400 transition-transform"></i>
+                </button>
+                <div id="risk-3" class="accordion-content hidden p-4 bg-white dark:bg-slate-900 text-xs text-slate-500 dark:text-slate-400 leading-relaxed border-t border-slate-100 dark:border-slate-800">
+                  <strong class="text-accent-burgundy block mb-1">Plan de Mitigación:</strong>
+                  Uso de cartas de presentación formal y acreditadas firmadas por el Dr. Roa junto con una labor de coordinación telefónica estructurada realizada por el asistente.
+                </div>
+              </div>
+
+              <!-- Risk 4 -->
+              <div class="border border-slate-100 dark:border-slate-800 rounded-xl overflow-hidden">
+                <button class="w-full text-left p-4 bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-between text-sm font-bold text-slate-900 dark:text-white focus:outline-none accordion-toggle" data-target="risk-4">
+                  <span>4. Baja conversión de leads digitales en consulta presencial</span>
+                  <i class="fa-solid fa-chevron-down text-slate-400 transition-transform"></i>
+                </button>
+                <div id="risk-4" class="accordion-content hidden p-4 bg-white dark:bg-slate-900 text-xs text-slate-500 dark:text-slate-400 leading-relaxed border-t border-slate-100 dark:border-slate-800">
+                  <strong class="text-accent-burgundy block mb-1">Plan de Mitigación:</strong>
+                  Implementación de un pre-filtro médico telefónico o WhatsApp para calificar la gravedad e indicación del paciente antes de agendar la consulta física.
+                </div>
+              </div>
+
+              <!-- Risk 5 -->
+              <div class="border border-slate-100 dark:border-slate-800 rounded-xl overflow-hidden">
+                <button class="w-full text-left p-4 bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-between text-sm font-bold text-slate-900 dark:text-white focus:outline-none accordion-toggle" data-target="risk-5">
+                  <span>5. Problemas de configuración técnica en la web o CRM</span>
+                  <i class="fa-solid fa-chevron-down text-slate-400 transition-transform"></i>
+                </button>
+                <div id="risk-5" class="accordion-content hidden p-4 bg-white dark:bg-slate-900 text-xs text-slate-500 dark:text-slate-400 leading-relaxed border-t border-slate-100 dark:border-slate-800">
+                  <strong class="text-accent-burgundy block mb-1">Plan de Mitigación:</strong>
+                  Setup técnico completo en las primeras 2 semanas; auditorías de funcionamiento internas y pruebas de formularios recurrentes.
+                </div>
+              </div>
+
+              <!-- Risk 6 -->
+              <div class="border border-slate-100 dark:border-slate-800 rounded-xl overflow-hidden">
+                <button class="w-full text-left p-4 bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-between text-sm font-bold text-slate-900 dark:text-white focus:outline-none accordion-toggle" data-target="risk-6">
+                  <span>6. Falta de respuesta oportuna de aseguradoras clínicas</span>
+                  <i class="fa-solid fa-chevron-down text-slate-400 transition-transform"></i>
+                </button>
+                <div id="risk-6" class="accordion-content hidden p-4 bg-white dark:bg-slate-900 text-xs text-slate-500 dark:text-slate-400 leading-relaxed border-t border-slate-100 dark:border-slate-800">
+                  <strong class="text-accent-burgundy block mb-1">Plan de Mitigación:</strong>
+                  Seguimiento de relaciones semanal y sistemático; uso de contactos institucionales preexistentes para agilizar los trámites de convenios de quirófano.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 6: ALIANZAS, TIERS, CAPTACIÓN Y BASES DE DATOS (Slides 9, 10, 22, 23, 24, 25) -->
+    <section id="alianzas" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-20">
+      
+      <!-- Slide 9 & 10: Captación por Tiers y Presupuesto Comercial -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-24 items-stretch">
+        
+        <!-- Slide 9: Captación por Tiers (Visual progress list) -->
+        <div class="lg:col-span-5 p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="text-xs uppercase tracking-widest font-extrabold text-primary">Tiers de Captación</span>
+            <h4 class="text-2xl font-bold text-slate-900 dark:text-white mt-1 mb-2">Captación y Conversión por Tiers</h4>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">Clasificación estratégica del origen y conversión de los leads de columna.</p>
+          </div>
+
+          <div class="space-y-4 my-4">
+            <div class="p-4 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900/50">
+              <div class="flex justify-between items-center mb-1">
+                <span class="text-xs font-bold text-primary uppercase">Tier 1: Paciente de Cirugía Directa</span>
+                <span class="text-xs font-bold text-slate-400">ALTA CONVERSIÓN</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-400">Segundas opiniones de columna urgentes o pacientes con dolor limitante.</p>
+            </div>
+            
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-800">
+              <div class="flex justify-between items-center mb-1">
+                <span class="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase">Tier 2: Paciente de Clínica</span>
+                <span class="text-xs font-bold text-slate-400">CONVENIOS</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-400">Derivaciones directas de medicina general o centros de fisioterapia de columna.</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-800">
+              <div class="flex justify-between items-center mb-1">
+                <span class="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase">Tier 3: Seguros y Convenios</span>
+                <span class="text-xs font-bold text-slate-400">TRÁMITES</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-400">Pacientes de aseguradoras específicas tramitando reembolsos quirúrgicos.</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-800">
+              <div class="flex justify-between items-center mb-1">
+                <span class="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase">Tier 4: Paciente Digital</span>
+                <span class="text-xs font-bold text-slate-400">ORGÁNICO</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-400">Pacientes captados orgánicamente a través de Reels, Blog o TikTok.</p>
+            </div>
+          </div>
+
+          <div class="text-[10px] text-slate-400 mt-4 text-center">
+            *El foco operativo en los Meses 1 y 2 es Tiers 1 y 2. En el Mes 3 se abren Tiers 3 y 4.
+          </div>
+        </div>
+
+        <!-- Slide 10: Controlada, no agresiva - Presupuesto (Interactive Table) -->
+        <div class="lg:col-span-7 p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div>
+            <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Presupuesto y Metas de Conversión: Piloto Mes 3</h4>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">Plan comercial controlado, no agresivo, diseñado para iniciar con tracción comercial óptima.</p>
+          </div>
+
+          <div class="overflow-x-auto my-4">
+            <table class="w-full text-left border-collapse custom-table text-xs">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-800">
+                  <th class="py-3 px-4 text-slate-400 font-bold uppercase">Canal de Captación</th>
+                  <th class="py-3 px-4 text-slate-400 font-bold uppercase">Acción Comercial</th>
+                  <th class="py-3 px-4 text-slate-400 font-bold uppercase text-right">Presupuesto</th>
+                  <th class="py-3 px-4 text-slate-400 font-bold uppercase text-right">Meta Conversión</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-600 dark:text-slate-400">
+                <tr>
+                  <td class="py-3 px-4 font-bold text-slate-900 dark:text-white">Derivación Médica</td>
+                  <td class="py-3 px-4">Visitas a consultorios y entrega de material.</td>
+                  <td class="py-3 px-4 text-right font-bold text-primary">USD 150 <span class="text-[10px] font-normal text-slate-400">(Materiales)</span></td>
+                  <td class="py-3 px-4 text-right font-bold text-primary">3 - 5 Pacientes</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-bold text-slate-900 dark:text-white">Portales Médicos</td>
+                  <td class="py-3 px-4">Doctoralia/TopDoctors: Perfiles y respuestas.</td>
+                  <td class="py-3 px-4 text-right font-bold text-primary">USD 80 <span class="text-[10px] font-normal text-slate-400">/ mes (Suscrip.)</span></td>
+                  <td class="py-3 px-4 text-right font-bold text-primary">5 - 8 Consultas</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-bold text-slate-900 dark:text-white">Búsqueda Google</td>
+                  <td class="py-3 px-4">Posicionamiento SEO orgánico en la web oficial.</td>
+                  <td class="py-3 px-4 text-right font-bold text-emerald-500">Orgánico <span class="text-[10px] font-normal text-slate-400">(Redacción)</span></td>
+                  <td class="py-3 px-4 text-right font-bold text-primary">2 - 4 Consultas</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-bold text-slate-900 dark:text-white">Campaña Meta</td>
+                  <td class="py-3 px-4">Anuncios de dolor lumbar y segunda opinión médica.</td>
+                  <td class="py-3 px-4 text-right font-bold text-primary">USD 300 <span class="text-[10px] font-normal text-slate-400">/ mes (Piloto)</span></td>
+                  <td class="py-3 px-4 text-right font-bold text-primary">10 - 15 Consultas</td>
+                </tr>
+                <tr class="bg-slate-50 dark:bg-slate-800 font-bold">
+                  <td class="py-3 px-4 text-slate-900 dark:text-white" colspan="2">Total Piloto Mes 3</td>
+                  <td class="py-3 px-4 text-right text-primary">USD 530 / mes</td>
+                  <td class="py-3 px-4 text-right text-accent-green">20 - 32 Pacientes / mes</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          
+          <div class="mt-4 p-4 rounded-xl bg-primary/5 dark:bg-primary/10 border border-primary/20 text-center">
+            <span class="text-xs font-semibold text-primary-dark dark:text-blue-300">
+              <i class="fa-solid fa-triangle-exclamation mr-1.5 text-accent-green"></i>
+              Costo de adquisición de pacientes altamente calificados con un retorno estimado de ROI inmediato.
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Databases Section: Clickable Tabs to filter databases (Slides 22, 23, 24, 25) -->
+      <div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <h4 class="text-2xl font-bold text-slate-900 dark:text-white mb-2">Bases de Datos y Mapeo del Sector Columna</h4>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-8">Directorio clínico preliminar de especialistas, alianzas de fisioterapia y clínicas de referencia en el plan.</p>
+
+        <!-- Tabs Headers -->
+        <div class="flex flex-wrap border-b border-slate-200 dark:border-slate-800 mb-6 gap-2">
+          <button class="db-tab-btn px-5 py-3 text-sm font-bold border-b-2 border-primary text-primary active focus:outline-none" data-tab="tab-neuro">
+            Neurocirujanos & Columna <span class="text-xs font-normal text-slate-400 ml-1">(Slide 22)</span>
           </button>
-          <button class="db-tab-btn whitespace-nowrap px-2 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 dark:text-slate-400 focus:outline-none" data-tab="tab-premium">
-            Especialidades
+          <button class="db-tab-btn px-5 py-3 text-sm font-semibold border-b-2 border-transparent hover:border-slate-300 dark:hover:border-slate-700 text-slate-500 dark:text-slate-400 focus:outline-none" data-tab="tab-premium">
+            Especialidades Premium <span class="text-xs font-normal text-slate-400 ml-1">(Slide 23)</span>
           </button>
-          <button class="db-tab-btn whitespace-nowrap px-2 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 dark:text-slate-400 focus:outline-none" data-tab="tab-inst">
-            Instituciones
+          <button class="db-tab-btn px-5 py-3 text-sm font-semibold border-b-2 border-transparent hover:border-slate-300 dark:hover:border-slate-700 text-slate-500 dark:text-slate-400 focus:outline-none" data-tab="tab-inst">
+            Referencias Institucionales <span class="text-xs font-normal text-slate-400 ml-1">(Slide 24)</span>
+          </button>
+          <button class="db-tab-btn px-5 py-3 text-sm font-semibold border-b-2 border-transparent hover:border-slate-300 dark:hover:border-slate-700 text-slate-500 dark:text-slate-400 focus:outline-none" data-tab="tab-educ">
+            Contenido Educativo <span class="text-xs font-normal text-slate-400 ml-1">(Slide 25)</span>
           </button>
         </div>
 
-        <div id="tab-neuro" class="db-tab-content block overflow-x-auto pb-4">
+        <!-- Tab 1 Contents: Neurocirujanos (Slide 22) -->
+        <div id="tab-neuro" class="db-tab-content block overflow-x-auto">
           <table class="w-full text-left border-collapse custom-table text-xs">
             <thead>
-              <tr class="border-b border-slate-200 dark:border-slate-800 whitespace-nowrap">
+              <tr class="border-b border-slate-200 dark:border-slate-800">
                 <th class="py-3 px-4 text-slate-400 font-bold uppercase">Médico Especialista</th>
                 <th class="py-3 px-4 text-slate-400 font-bold uppercase">Área de Enfoque</th>
                 <th class="py-3 px-4 text-slate-400 font-bold uppercase">Clínica / Hospital</th>
+                <th class="py-3 px-4 text-slate-400 font-bold uppercase">Esquema de Derivación</th>
+                <th class="py-3 px-4 text-slate-400 font-bold uppercase text-right">Acción Requerida</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-600 dark:text-slate-400">
               <tr>
-                <td class="py-4 px-4 font-bold text-slate-900 dark:text-white whitespace-nowrap">Dr. Carlos Gómez</td>
-                <td class="py-4 px-4 min-w-[200px]">Cirugía de columna mínimamente invasiva.</td>
-                <td class="py-4 px-4 whitespace-nowrap">Hospital Ángeles Lomas</td>
+                <td class="py-4 px-4 font-bold text-slate-900 dark:text-white">Dr. Carlos Gómez</td>
+                <td class="py-4 px-4">Cirugía de columna mínimamente invasiva.</td>
+                <td class="py-4 px-4">Hospital Ángeles Lomas</td>
+                <td class="py-4 px-4">Intercambio recíproco de pacientes con dolor lumbar crónico.</td>
+                <td class="py-4 px-4 text-right"><span class="px-2 py-1 bg-blue-100 dark:bg-blue-950 text-primary rounded font-semibold">Enviar Carta & Dossier</span></td>
               </tr>
               <tr>
-                <td class="py-4 px-4 font-bold text-slate-900 dark:text-white whitespace-nowrap">Dra. Sofía Martínez</td>
-                <td class="py-4 px-4 min-w-[200px]">Neurocirugía pediátrica y tumores.</td>
-                <td class="py-4 px-4 whitespace-nowrap">Centro Médico ABC</td>
+                <td class="py-4 px-4 font-bold text-slate-900 dark:text-white">Dra. Sofía Martínez</td>
+                <td class="py-4 px-4">Neurocirugía pediátrica y tumores cerebrales.</td>
+                <td class="py-4 px-4">Centro Médico ABC</td>
+                <td class="py-4 px-4">Derivación directa de casos complejos de escoliosis infantil.</td>
+                <td class="py-4 px-4 text-right"><span class="px-2 py-1 bg-emerald-100 dark:bg-emerald-950 text-emerald-600 rounded font-semibold">Agendar Café Presencial</span></td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 font-bold text-slate-900 dark:text-white">Dr. Alejandro Ruíz</td>
+                <td class="py-4 px-4">Deformidades espinales y cirugía reconstructiva.</td>
+                <td class="py-4 px-4">Hospital Metropolitano</td>
+                <td class="py-4 px-4">Derivación de casos complejos de escoliosis en adultos.</td>
+                <td class="py-4 px-4 text-right"><span class="px-2 py-1 bg-blue-100 dark:bg-blue-950 text-primary rounded font-semibold">Enviar Ficha Digital</span></td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 font-bold text-slate-900 dark:text-white">Dra. Patricia Silva</td>
+                <td class="py-4 px-4">Manejo intervencionista del dolor de columna.</td>
+                <td class="py-4 px-4">Hospital Clínica del Parque</td>
+                <td class="py-4 px-4">Derivación cruzada de pacientes aptos para infiltración.</td>
+                <td class="py-4 px-4 text-right"><span class="px-2 py-1 bg-amber-100 dark:bg-amber-950 text-amber-600 rounded font-semibold">Llamada de Presentación</span></td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 font-bold text-slate-900 dark:text-white">Dr. Fernando Torres</td>
+                <td class="py-4 px-4">Neurocirugía funcional y radiocirugía de cráneo.</td>
+                <td class="py-4 px-4">Hospital San José</td>
+                <td class="py-4 px-4">Derivación de pacientes con neuralgia del trigémino refractaria.</td>
+                <td class="py-4 px-4 text-right"><span class="px-2 py-1 bg-blue-100 dark:bg-blue-950 text-primary rounded font-semibold">Agendar Videollamada</span></td>
               </tr>
             </tbody>
           </table>
         </div>
+
+        <!-- Tab 2 Contents: Especialidades Premium (Slide 23) -->
+        <div id="tab-premium" class="db-tab-content hidden overflow-x-auto">
+          <table class="w-full text-left border-collapse custom-table text-xs">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800">
+                <th class="py-3 px-4 text-slate-400 font-bold uppercase">Especialidad Aliada</th>
+                <th class="py-3 px-4 text-slate-400 font-bold uppercase">Beneficio de la Alianza</th>
+                <th class="py-3 px-4 text-slate-400 font-bold uppercase">Canal de Contacto</th>
+                <th class="py-3 px-4 text-slate-400 font-bold uppercase">Material a Entregar</th>
+                <th class="py-3 px-4 text-slate-400 font-bold uppercase text-right">Frecuencia</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-600 dark:text-slate-400">
+              <tr>
+                <td class="py-4 px-4 font-bold text-slate-900 dark:text-white">Fisioterapeutas y Rehabilitación</td>
+                <td class="py-4 px-4">Derivación de pacientes post-operados y terapia conservadora controlada.</td>
+                <td class="py-4 px-4">Visitas presenciales y WhatsApp directo.</td>
+                <td class="py-4 px-4">Ficha de derivación impresa y guía digital de ejercicios post-op.</td>
+                <td class="py-4 px-4 text-right font-bold text-slate-700 dark:text-slate-300">Mensual</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 font-bold text-slate-900 dark:text-white">Ortopedistas Generales</td>
+                <td class="py-4 px-4">Derivación de patología espinal compleja y segundas opiniones quirúrgicas.</td>
+                <td class="py-4 px-4">LinkedIn y visitas formales presenciales.</td>
+                <td class="py-4 px-4">Dossier impreso de casos complejos y técnicas de columna.</td>
+                <td class="py-4 px-4 text-right font-bold text-slate-700 dark:text-slate-300">Bimensual</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 font-bold text-slate-900 dark:text-white">Médicos Generales y de Familia</td>
+                <td class="py-4 px-4">Identificación temprana de signos de alarma de compresión de columna.</td>
+                <td class="py-4 px-4">Webinars educativos y campañas de correo.</td>
+                <td class="py-4 px-4">Guía rápida de diagnóstico y hoja de derivación de paciente.</td>
+                <td class="py-4 px-4 text-right font-bold text-slate-700 dark:text-slate-300">Trimestral</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 font-bold text-slate-900 dark:text-white">Clínicas del Dolor</td>
+                <td class="py-4 px-4">Pacientes que no responden a bloqueos y requieren resolución quirúrgica.</td>
+                <td class="py-4 px-4">Reuniones clínicas formales y videollamadas.</td>
+                <td class="py-4 px-4">Dossier científico sobre técnicas mínimamente invasivas.</td>
+                <td class="py-4 px-4 text-right font-bold text-slate-700 dark:text-slate-300">Bimensual</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Tab 3 Contents: Referencias Institucionales (Slide 24) -->
+        <div id="tab-inst" class="db-tab-content hidden overflow-x-auto">
+          <table class="w-full text-left border-collapse custom-table text-xs">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800">
+                <th class="py-3 px-4 text-slate-400 font-bold uppercase">Institución / Clínica</th>
+                <th class="py-3 px-4 text-slate-400 font-bold uppercase">Tipo de Alianza</th>
+                <th class="py-3 px-4 text-slate-400 font-bold uppercase">Contacto Clave</th>
+                <th class="py-3 px-4 text-slate-400 font-bold uppercase">Acción Propuesta</th>
+                <th class="py-3 px-4 text-slate-400 font-bold uppercase text-right">Estado Gestión</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-600 dark:text-slate-400">
+              <tr>
+                <td class="py-4 px-4 font-bold text-slate-900 dark:text-white">Hospital Ángeles</td>
+                <td class="py-4 px-4">Convenio de hospitalización preferente y uso de quirófano tecnológico.</td>
+                <td class="py-4 px-4">Dirección Médica General</td>
+                <td class="py-4 px-4">Reunión para revisión de tabuladores de cirugía y paquetes médicos.</td>
+                <td class="py-4 px-4 text-right"><span class="px-2 py-1 bg-amber-100 dark:bg-amber-950 text-amber-600 rounded font-semibold">En Contacto</span></td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 font-bold text-slate-900 dark:text-white">Centro Médico ABC</td>
+                <td class="py-4 px-4">Participación del Dr. Roa en sesiones clínicas generales y docencia.</td>
+                <td class="py-4 px-4">Jefatura del Servicio de Neurocirugía</td>
+                <td class="py-4 px-4">Propuesta de caso clínico complejo para sesión general de la clínica.</td>
+                <td class="py-4 px-4 text-right"><span class="px-2 py-1 bg-red-100 dark:bg-red-950 text-accent-burgundy rounded font-semibold">Pendiente</span></td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 font-bold text-slate-900 dark:text-white">Hospital Metropolitano</td>
+                <td class="py-4 px-4">Uso de salas de hemodinamia y atención prioritaria en urgencias.</td>
+                <td class="py-4 px-4">Subdirección Operativa y Admisión</td>
+                <td class="py-4 px-4">Envío de documentación y credenciales actualizadas del cirujano.</td>
+                <td class="py-4 px-4 text-right"><span class="px-2 py-1 bg-blue-100 dark:bg-blue-950 text-primary rounded font-semibold">En Trámite</span></td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 font-bold text-slate-900 dark:text-white">Clínica del Parque</td>
+                <td class="py-4 px-4">Convenio de consulta externa periférica y derivación de pacientes regionales.</td>
+                <td class="py-4 px-4">Administración General</td>
+                <td class="py-4 px-4">Presentación formal de servicios del Dr. Roa para convenio de consultorios.</td>
+                <td class="py-4 px-4 text-right"><span class="px-2 py-1 bg-slate-100 dark:bg-slate-800 text-slate-500 rounded font-semibold">Inicial</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Tab 4 Contents: Contenido Educativo (Slide 25) -->
+        <div id="tab-educ" class="db-tab-content hidden overflow-x-auto">
+          <table class="w-full text-left border-collapse custom-table text-xs">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800">
+                <th class="py-3 px-4 text-slate-400 font-bold uppercase">Tema Educativo</th>
+                <th class="py-3 px-4 text-slate-400 font-bold uppercase">Público Objetivo</th>
+                <th class="py-3 px-4 text-slate-400 font-bold uppercase">Formato Principal</th>
+                <th class="py-3 px-4 text-slate-400 font-bold uppercase">Mensaje Clave</th>
+                <th class="py-3 px-4 text-slate-400 font-bold uppercase text-right">Canal Difusión</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-600 dark:text-slate-400">
+              <tr>
+                <td class="py-4 px-4 font-bold text-slate-900 dark:text-white">Hernia de disco lumbar</td>
+                <td class="py-4 px-4">Pacientes con dolor ciático agudo.</td>
+                <td class="py-4 px-4">Reel dinámico de 60 segundos.</td>
+                <td class="py-4 px-4">El 90% de las hernias lumbares sanan sin cirugía; cuándo sí es necesario operar.</td>
+                <td class="py-4 px-4 text-right font-bold text-primary">Instagram / TikTok</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 font-bold text-slate-900 dark:text-white">Abordaje endoscópico</td>
+                <td class="py-4 px-4">Médicos derivadores de clínica médica.</td>
+                <td class="py-4 px-4">Caso clínico detallado (PDF e imágenes).</td>
+                <td class="py-4 px-4">Cirugía ambulatoria de columna, incisión de 1cm, mínima invasión y alta rápida.</td>
+                <td class="py-4 px-4 text-right font-bold text-primary">LinkedIn / Web</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 font-bold text-slate-900 dark:text-white">Higiene de columna</td>
+                <td class="py-4 px-4">Público general con dolor lumbar de espalda.</td>
+                <td class="py-4 px-4">Carrusel estructurado de 5 imágenes.</td>
+                <td class="py-4 px-4">5 ejercicios sencillos y diarios para prevenir el dolor y cuidar la postura lumbar.</td>
+                <td class="py-4 px-4 text-right font-bold text-primary">Instagram / Google</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 font-bold text-slate-900 dark:text-white">Segunda opinión médica</td>
+                <td class="py-4 px-4">Pacientes con diagnóstico firme de cirugía.</td>
+                <td class="py-4 px-4">Landing page con video explicativo detallado.</td>
+                <td class="py-4 px-4">Revisa exhaustivamente tu diagnóstico antes de operarte. Decisión y seguridad total.</td>
+                <td class="py-4 px-4 text-right font-bold text-primary">Web / Meta Ads</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
       </div>
+
     </section>
 
-    <section id="contacto" class="py-16 lg:py-24 bg-gradient-to-br from-slate-900 via-primary-dark to-slate-950 text-white scroll-mt-20">
+    <!-- SECTION 7: CIERRE Y CTA COMERCIAL (Slide 27) -->
+    <section id="contacto" class="py-24 bg-gradient-to-br from-slate-900 via-primary-dark to-slate-950 text-white scroll-mt-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <span class="text-xs uppercase tracking-widest font-extrabold text-accent-green">Arranque del Proyecto</span>
+          <h3 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-4">¡Arrancamos el próximo lunes!</h3>
+          <p class="text-slate-300">Las acciones requeridas hoy, lo que activamos en la semana 1 y el plan de revisión a 30 días.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
           
-          <div class="lg:col-span-5 p-6 lg:p-8 rounded-3xl bg-white text-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col justify-between order-first lg:order-last">
+          <!-- Slide 27 Panels (Lists of action) -->
+          <div class="lg:col-span-7 space-y-8 flex flex-col justify-between">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <!-- Panel 1: Validar Hoy -->
+              <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-primary/50 transition-all">
+                <span class="text-xs font-bold text-accent-green uppercase tracking-wider block mb-4 border-b border-white/10 pb-2">VALIDAR HOY</span>
+                <ul class="space-y-3 text-xs text-slate-300">
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-circle-check text-accent-green mt-0.5 text-[10px]"></i>
+                    <span>El reframe ético del Pilar 3.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-circle-check text-accent-green mt-0.5 text-[10px]"></i>
+                    <span>La proporción 70/30 de esfuerzo.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-circle-check text-accent-green mt-0.5 text-[10px]"></i>
+                    <span>La proporción 70/30 entre España y Latinoamérica.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-circle-check text-accent-green mt-0.5 text-[10px]"></i>
+                    <span>El compromiso de 5-8h/sem del Dr. Roa.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-circle-check text-accent-green mt-0.5 text-[10px]"></i>
+                    <span>El presupuesto del piloto (mes 3).</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Panel 2: Activar esta semana -->
+              <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-primary/50 transition-all">
+                <span class="text-xs font-bold text-primary uppercase tracking-wider block mb-4 border-b border-white/10 pb-2">ACTIVAR ESTA SEMANA</span>
+                <ul class="space-y-3 text-xs text-slate-300">
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-play text-primary mt-0.5 text-[10px]"></i>
+                    <span>Firma e invitación formal al Dr. Roa.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-play text-primary mt-0.5 text-[10px]"></i>
+                    <span>Calendarización de 3 sesiones de levantamiento.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-play text-primary mt-0.5 text-[10px]"></i>
+                    <span>Incorporación operativa del equipo mínimo.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-play text-primary mt-0.5 text-[10px]"></i>
+                    <span>Setup técnico de canales y accesos.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-play text-primary mt-0.5 text-[10px]"></i>
+                    <span>Sesión de fotos y video corporativo formal.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Panel 3: Revisar en 30 días -->
+              <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-primary/50 transition-all">
+                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-4 border-b border-white/10 pb-2">REVISAR EN 30 DÍAS</span>
+                <ul class="space-y-3 text-xs text-slate-300">
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-magnifying-glass text-slate-400 mt-0.5 text-[10px]"></i>
+                    <span>10 primeros activos clínicos verificados.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-magnifying-glass text-slate-400 mt-0.5 text-[10px]"></i>
+                    <span>30 primeras piezas publicadas en redes.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-magnifying-glass text-slate-400 mt-0.5 text-[10px]"></i>
+                    <span>Web oficial en fase final de construcción.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-magnifying-glass text-slate-400 mt-0.5 text-[10px]"></i>
+                    <span>Base de 60-80 médicos de referencia mapeados.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-magnifying-glass text-slate-400 mt-0.5 text-[10px]"></i>
+                    <span>Primera evaluación de tracción de canales.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            
+            <div class="p-6 rounded-2xl bg-white/5 border border-white/10 text-center">
+              <p class="text-sm font-semibold italic text-slate-300">
+                "La diferencia entre las prácticas clínicas que se vuelven referencia nacional y las que permanecen ocupadas atendiendo llamadas es la disciplina empresarial aplicada al marketing médico."
+              </p>
+            </div>
+          </div>
+
+          <!-- Meeting Scheduler Simulator / Form -->
+          <div class="lg:col-span-5 p-8 rounded-3xl bg-white text-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col justify-between">
             <div class="w-full">
               <h4 class="text-xl font-bold text-slate-950 mb-1">Aprobación del Plan</h4>
-              <p class="text-xs text-slate-400 mb-6">Completa el formulario para formalizar el kickoff e iniciar el próximo lunes.</p>
+              <p class="text-xs text-slate-400 mb-6">Completa el formulario para formalizar el kickoff de 90 días e iniciar el próximo lunes.</p>
               
               <form id="kickoff-form" class="space-y-4">
                 <div>
-                  <label for="doctor-name" class="block text-xs font-bold text-slate-400 uppercase mb-1">Nombre Completo</label>
-                  <input type="text" id="doctor-name" required value="Dr. Juan Carlos Roa" class="w-full px-4 py-3 md:py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-primary text-sm font-semibold">
+                  <label for="doctor-name" class="block text-xs font-bold text-slate-400 uppercase mb-1">Nombre Completo del Dr.</label>
+                  <input type="text" id="doctor-name" required value="Dr. Juan Carlos Roa" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-primary text-sm font-semibold">
                 </div>
 
                 <div>
-                  <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Fecha de Kickoff</label>
-                  <div class="grid grid-cols-5 gap-1 text-center text-[10px] md:text-xs">
-                    <button type="button" class="calendar-day p-2 md:p-2.5 border border-slate-100 rounded-xl bg-slate-50 hover:bg-slate-100 font-semibold focus:outline-none" data-date="Lun 15">
+                  <label for="doctor-email" class="block text-xs font-bold text-slate-400 uppercase mb-1">Correo Electrónico Oficial</label>
+                  <input type="email" id="doctor-email" required placeholder="dr.roa@ejemplo.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-primary text-sm">
+                </div>
+
+                <!-- Custom Interactive Calendar Simulator -->
+                <div>
+                  <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Selecciona Fecha de Kickoff (Próxima Semana)</label>
+                  <div class="grid grid-cols-5 gap-2 text-center text-xs">
+                    <button type="button" class="calendar-day p-2.5 border border-slate-100 rounded-xl bg-slate-50 hover:bg-slate-100 font-semibold focus:outline-none" data-date="Lun 15 Jun">
                       <span>Lun</span>
                       <span class="block text-sm font-bold mt-0.5">15</span>
                     </button>
-                    <button type="button" class="calendar-day p-2 md:p-2.5 border border-slate-100 rounded-xl bg-slate-50 hover:bg-slate-100 font-semibold focus:outline-none calendar-day-active ring-2 ring-primary ring-offset-1" data-date="Mar 16">
+                    <button type="button" class="calendar-day p-2.5 border border-slate-100 rounded-xl bg-slate-50 hover:bg-slate-100 font-semibold focus:outline-none calendar-day-active" data-date="Mar 16 Jun">
                       <span>Mar</span>
-                      <span class="block text-sm font-bold mt-0.5 text-primary">16</span>
+                      <span class="block text-sm font-bold mt-0.5">16</span>
                     </button>
-                    </div>
+                    <button type="button" class="calendar-day p-2.5 border border-slate-100 rounded-xl bg-slate-50 hover:bg-slate-100 font-semibold focus:outline-none" data-date="Mié 17 Jun">
+                      <span>Mié</span>
+                      <span class="block text-sm font-bold mt-0.5">17</span>
+                    </button>
+                    <button type="button" class="calendar-day p-2.5 border border-slate-100 rounded-xl bg-slate-50 hover:bg-slate-100 font-semibold focus:outline-none" data-date="Jue 18 Jun">
+                      <span>Jue</span>
+                      <span class="block text-sm font-bold mt-0.5">18</span>
+                    </button>
+                    <button type="button" class="calendar-day p-2.5 border border-slate-100 rounded-xl bg-slate-50 hover:bg-slate-100 font-semibold focus:outline-none" data-date="Vie 19 Jun">
+                      <span>Vie</span>
+                      <span class="block text-sm font-bold mt-0.5">19</span>
+                    </button>
+                  </div>
+                  <input type="hidden" id="selected-date" value="Mar 16 Jun">
                 </div>
 
-                <button type="submit" class="w-full py-3.5 bg-primary hover:bg-blue-600 text-white font-bold rounded-xl text-sm shadow-lg shadow-blue-500/20 active:scale-95 transition-all mt-4">
-                  Confirmar & Agendar
+                <div>
+                  <label for="additional-notes" class="block text-xs font-bold text-slate-400 uppercase mb-1">Notas Clínicas o de Coordinación</label>
+                  <textarea id="additional-notes" rows="2" placeholder="Indicaciones para el asistente, horarios de consulta..." class="w-full px-4 py-2 text-sm rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-primary"></textarea>
+                </div>
+
+                <div class="flex items-start gap-2 pt-2">
+                  <input type="checkbox" id="approve-check" required checked class="mt-1 h-4 w-4 rounded border-slate-300 text-primary focus:ring-primary">
+                  <label for="approve-check" class="text-[11px] text-slate-400 leading-snug">Acepto los términos del Kickoff de 90 días y autorizo al equipo de Mediexpertos a iniciar el setup el próximo lunes.</label>
+                </div>
+
+                <button type="submit" class="w-full py-3 bg-primary hover:bg-blue-600 text-white font-bold rounded-xl text-sm shadow-lg shadow-blue-500/20 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 mt-4">
+                  <i class="fa-solid fa-calendar-check"></i>
+                  <span>Confirmar & Agendar Kickoff</span>
                 </button>
               </form>
             </div>
@@ -335,7 +1787,38 @@
     </section>
 
   </main>
-  
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-12 px-4 sm:px-6 lg:px-8 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <!-- Logo Image inverted/clean for dark footer -->
+        <img src="assets/logo.png" alt="Mediexpertos Agency" class="h-8 w-auto object-contain brightness-0 invert opacity-75">
+        <span class="text-xs text-slate-600 dark:text-slate-500 border-l border-slate-800 pl-3">© 2026 Mediexpertos Agency. Todos los derechos reservados.</span>
+      </div>
+      
+      <div class="flex gap-6 text-xs font-medium">
+        <span class="hover:text-white transition-colors cursor-pointer">Código Deontológico</span>
+        <span class="hover:text-white transition-colors cursor-pointer">Aviso de Privacidad</span>
+        <span class="hover:text-white transition-colors cursor-pointer">Términos Médicos</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Notification Banner for simulator -->
+  <div id="notif-banner" class="fixed bottom-6 right-6 p-4 bg-slate-950 text-white border border-slate-800 rounded-2xl shadow-2xl flex items-center gap-3 max-w-sm translate-y-20 opacity-0 transition-all duration-500 z-50">
+    <div class="w-10 h-10 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-500">
+      <i class="fa-solid fa-circle-check text-lg"></i>
+    </div>
+    <div>
+      <h5 class="text-xs font-bold text-white">¡Kickoff Agendado Exitosamente!</h5>
+      <p class="text-[10px] text-slate-400 mt-0.5">Te hemos enviado un correo de confirmación y los accesos para la sesión del lunes.</p>
+    </div>
+    <button id="close-notif" class="p-1.5 text-slate-500 hover:text-white transition-colors focus:outline-none">
+      <i class="fa-solid fa-xmark text-xs"></i>
+    </button>
+  </div>
+
   <script src="app.js"></script>
 </body>
 </html>
