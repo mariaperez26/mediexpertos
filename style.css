@@ -1,0 +1,202 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --primary: #3b8eed;
+  --primary-dark: #0d1e3d;
+  --primary-deep: #0a1424;
+  --primary-light: #e0f2fe;
+  --accent-green: #8bc34a;
+  --accent-green-dark: #7cb342;
+  --accent-burgundy: #800020;
+  --accent-burgundy-light: #fee2e2;
+  --text-dark: #0f172a;
+  --text-light: #f8fafc;
+  --bg-light: #f8fafc;
+  --bg-medical-gray: #f1f5f9;
+  --bg-dark-panel: #111e38;
+  --card-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.1);
+  --card-shadow-hover: 0 20px 40px -15px rgba(59, 142, 237, 0.2);
+}
+
+/* Base styles and fonts */
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  scroll-behavior: smooth;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-medical-gray);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* Glassmorphism */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.dark .glass-panel {
+  background: rgba(13, 30, 61, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* 3D and Hover Animations */
+.card-hover-effect {
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.card-hover-effect:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--card-shadow-hover);
+  border-color: var(--primary);
+}
+
+.pulse-accent {
+  animation: pulse-green 2s infinite;
+}
+
+@keyframes pulse-green {
+  0% {
+    box-shadow: 0 0 0 0 rgba(139, 195, 74, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(139, 195, 74, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(139, 195, 74, 0);
+  }
+}
+
+/* Gradient text animations */
+.gradient-text {
+  background: linear-gradient(135deg, #1e97f3 0%, #3b8eed 50%, #8bc34a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dark-gradient-bg {
+  background: linear-gradient(145deg, #0d1e3d 0%, #0a1424 100%);
+}
+
+.light-medical-bg {
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+}
+
+/* Page transitions / Fade classes */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Timeline Custom Styles */
+.timeline-dot::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  background: var(--accent-green);
+  border-radius: 50%;
+}
+
+.timeline-card {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.timeline-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--primary);
+  border-radius: 2px;
+}
+
+/* Custom styles for tables */
+.custom-table th {
+  background-color: rgba(59, 142, 237, 0.05);
+}
+
+.dark .custom-table th {
+  background-color: rgba(59, 142, 237, 0.1);
+}
+
+/* Styled active tabs */
+.tab-active {
+  color: var(--primary);
+  border-bottom: 3px solid var(--primary);
+}
+
+.dark .tab-active {
+  color: #60a5fa;
+  border-bottom: 3px solid #60a5fa;
+}
+
+/* Stepper connection lines */
+.step-line {
+  position: relative;
+}
+.step-line::after {
+  content: '';
+  position: absolute;
+  background-color: #cbd5e1;
+  z-index: 0;
+}
+@media (min-width: 768px) {
+  .step-line::after {
+    top: 24px;
+    left: 48px;
+    width: calc(100% - 48px);
+    height: 2px;
+  }
+  .step-line:last-child::after {
+    display: none;
+  }
+}
+
+/* Custom interactive calendar styling */
+.calendar-day-active {
+  background-color: var(--primary);
+  color: white;
+}
+.calendar-day-active:hover {
+  background-color: #2563eb;
+}
